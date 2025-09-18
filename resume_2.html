@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신규리 · Android Engineer · One‑Pager</title>
+  <style>
+    :root{
+      --accent:#3DDC84;
+      --ink:#0F172A;
+      --muted:#475569;
+      --bg:#FFFFFF;
+      --line:#E2E8F0;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,ui-sans-serif;line-height:1.45}
+    a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.15)}
+    a:hover{border-bottom-color:var(--ink)}
+    .page{max-width:1024px;margin:28px auto;padding:24px 28px;border:1px solid var(--line);border-radius:14px}
+    header{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+    h1{font-size:32px;margin:0}
+    .subtitle{color:var(--muted);font-weight:600}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .chip{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12.5px;background:#F8FAFC}
+    .contact{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .contact span{font-size:13px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:320px 1fr;gap:22px}
+    h2{font-size:16px;margin:18px 0 10px 0;text-transform:uppercase;letter-spacing:.06em;color:#111827}
+    .card{border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px;background:#FFFFFF}
+    ul{margin:8px 0 0 16px;padding:0}
+    li{margin:6px 0}
+    .kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .kpi .pill{background:rgba(61,220,132,.12);border:1px solid var(--accent);color:#064E3B;padding:6px 10px;border-radius:999px;font-size:12.5px}
+    .role{display:flex;justify-content:space-between;gap:12px}
+    .role b{color:#0b2239}
+    .when{color:var(--muted);font-size:13px;white-space:nowrap}
+    .stack{color:#0b2239;font-size:12.5px;margin-top:6px}
+    .links{margin-top:8px;font-size:13px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,Monaco,monospace;font-size:12.5px}
+    /* Print (A4) */
+    @media print{
+      .page{border:none;margin:0;padding:0}
+      a{border:none}
+    }
+    /* Small screens */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .contact{justify-content:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>신규리</h1>
+        <div class="subtitle">Android Engineer · User‑Centered Product Builder (8+ yrs)</div>
+        <div class="tags">
+          <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">MVVM</span>
+          <span class="chip">Clean Architecture</span><span class="chip">Coroutine/Flow</span><span class="chip">Hilt</span>
+          <span class="chip">Room/Proto DataStore</span><span class="chip">Retrofit/OkHttp</span><span class="chip">Material 3</span>
+          <span class="chip">Android KeyStore</span><span class="chip">Biometrics</span><span class="chip">MPC</span>
+          <span class="chip">JUnit/Mockito/Espresso</span><span class="chip">GitHub Actions</span><span class="chip">JankStats</span>
+        </div>
+      </div>
+      <div class="contact">
+        <span>📍 Seoul, KR</span>
+        <span>📧 s.conast@gmail.com</span>
+        <span>📝 <a href="/blog/index.html">Blog</a></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left rail -->
+      <section>
+        <div class="card">
+          <h2>About</h2>
+          <p style="margin:6px 0 0 0">
+            사용자 관점에서 문제를 정의하고 해결합니다. 요구사항을 사용자 시나리오로 재해석하고
+            핵심 과업 흐름을 단순화하며, 오류 예방과 명확한 피드백(로딩/에러/빈 상태)을 우선합니다.
+            성능 최적화는 체감 지연과 끊김을 줄이는 방향으로 수행합니다.
+          </p>
+          <div class="kpi">
+            <span class="pill">UI 성능 +30%</span>
+            <span class="pill">메모리 −20%</span>
+            <span class="pill">DAU +74%</span>
+            <span class="pill">크래시 −20%</span>
+            <span class="pill">버그 −60%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Core Strengths</h2>
+          <ul>
+            <li>Clean Architecture로 확장 가능한 모듈 설계</li>
+            <li>Compose 최적화(@Stable/@Immutable, trace, JankStats)</li>
+            <li>KeyStore·Biometric·MPC 기반 보안 설계</li>
+            <li>테스트 자동화 &amp; CI/CD로 품질 지표 개선</li>
+            <li>사용자 플로우 중심의 UX 리디자인</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Education</h2>
+          <div class="role"><b>컴퓨터과학과 학사</b><span class="when">2010.02–2016.06</span></div>
+          <div class="mono">서경대학교</div>
+        </div>
+
+        <div class="card">
+          <h2>Certs &amp; Awards</h2>
+          <ul>
+            <li>정보처리기능사 (2000.10)</li>
+            <li>워드프로세서 2급 (1999.11)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Main rail -->
+      <section>
+        <div class="card">
+          <h2>Experience</h2>
+
+          <div style="margin-bottom:14px">
+            <div class="role"><b>Ahnlab Blockchain Company</b><span class="when">2023.01–Present</span></div>
+            <ul>
+              <li>멀티모듈 아키텍처로 200만 유저 서비스 확장 주도</li>
+              <li>Compose·JankStats 도입으로 UI 렌더링 +30%, 메모리 −20%</li>
+              <li>개발 가이드·코드리뷰 체계화로 팀 생산성 +40%</li>
+              <li>테스트 커버리지 80% &amp; CI/CD 구축, 크래시 −20%, 버그 −60%</li>
+              <li>MPC + KeyStore + Biometric 인증 보안 아키텍처 구축</li>
+              <li>블록체인 UX 개선으로 전환율 +35%, 평점 4.1→4.5</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <div class="role"><b>Appknot</b><span class="when">2018.12–2023.01</span></div>
+            <ul>
+              <li>MVVM 도입·모듈 설계로 품질/유지보수성 향상</li>
+              <li>Rx/Flow 기반 네트워크 응답, ExoPlayer·PDF 뷰어 구현</li>
+              <li>공통 유틸/Extension 정비로 중복 최소화</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <div class="role"><b>개인 프로젝트 (Bakon)</b><span class="when">2018.05–2018.11</span></div>
+            <ul>
+              <li>액션캠–Android 연동 실시간 스트리밍 시스템</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom:4px">
+            <div class="role"><b>이스터버니 / 무빙키</b><span class="when">2016.06–2017.08</span></div>
+            <ul>
+              <li>원더플·틸트코드 앱 개발/유지보수</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Selected Projects</h2>
+
+          <div style="margin-bottom:12px">
+            <div class="role"><b>Klip (가상자산 관리 앱)</b><span class="when">2025.05–현재</span></div>
+            <ul>
+              <li>멀티체인 지원 확장 (Bitcoin/Tron/Solana/EVM)</li>
+              <li>ABC Wallet 모듈 재사용(≈70%)로 개발 리드타임 단축</li>
+              <li>UI/UX 유지하며 백그라운드 기능 점진 배포</li>
+            </ul>
+            <div class="stack">Stack: Kotlin, Clean Arch, MVVM, Hilt, Coroutine/Flow, Retrofit, Room</div>
+            <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=com.klipwallet.app">Play Store</a></div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <div class="role"><b>ABC Wallet</b><span class="when">2024.03–2025.05</span></div>
+            <ul>
+              <li>멀티체인 통합(Repository/UseCase) &amp; Compose UI 구축</li>
+              <li>UX 단순화로 5분 내 첫 거래 가능, DAU +74%</li>
+              <li>JankStats·recomposition trace로 병목 제거</li>
+              <li>Room 캐싱으로 오프라인 조회 지원</li>
+            </ul>
+            <div class="stack">Stack: Kotlin, Compose, Coroutine, Room, Proto DS, Hilt, Retrofit, KeyStore, Biometric, JUnit/Espresso, Actions</div>
+            <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=io.myabcwallet.mpc">Play Store</a></div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <div class="role"><b>JinModule</b><span class="when">2019.08–2022.08</span></div>
+            <ul>
+              <li>신규 프로젝트 부트스트랩 시간 80% 단축</li>
+              <li>Retrofit·ExoPlayer 등 공통화로 코드 리뷰 효율화</li>
+            </ul>
+            <div class="links">🔗 <a href="https://github.com/jin-sin/JinModule">GitHub</a></div>
+          </div>
+
+          <div>
+            <div class="role"><b>이코오롱 멤버십</b><span class="when">2020.11–2021.03</span></div>
+            <ul>
+              <li>커스텀 페이징·무한 스크롤 성능 최적화</li>
+              <li>GPS 매장 찾기, 대량 데이터 로딩 개선</li>
+            </ul>
+            <div class="stack">Stack: Kotlin, Coroutine, Room, Koin, LiveData/DataBinding, Retrofit/OkHttp, Moshi</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Technical Focus</h2>
+          <ul>
+            <li><b>Compose 성능:</b> @Stable/@Immutable, remember/key, recomposition trace, JankStats</li>
+            <li><b>보안:</b> Android KeyStore, BiometricPrompt, MPC 키 분산, 해시 서명 파이프라인</li>
+            <li><b>데이터:</b> Room/Proto DataStore, 캐시 우선 &amp; 네트워크 동기화</li>
+            <li><b>아키텍처:</b> UI/Domain/Data, DIP, Repository/UseCase, 모듈화</li>
+            <li><b>테스팅/배포:</b> JUnit/Mockito/Espresso, GitHub Actions, R8/Proguard</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div style="margin-top:10px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:10px">
+      마지막 업데이트: 2025-09 · 본 페이지는 한 장(one‑pager) 요약본입니다.
+    </div>
+  </div>
+</body>
+</html>
