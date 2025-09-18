@@ -16,27 +16,27 @@
     html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,ui-sans-serif;line-height:1.45}
     a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.15)}
     a:hover{border-bottom-color:var(--ink)}
-    .page{max-width:1024px;margin:28px auto;padding:24px 28px;border:1px solid var(--line);border-radius:14px}
-    header{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:18px}
-    h1{font-size:32px;margin:0}
+    .page{max-width:960px;margin:28px auto;padding:32px 36px;border:1px solid var(--line);border-radius:12px}
+    header{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+    h1{font-size:28px;margin:0}
     .subtitle{color:var(--muted);font-weight:600}
-    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-    .chip{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12.5px;background:#F8FAFC}
+    .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+    .chip{border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-size:12px;background:#F8FAFC}
     .contact{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
     .contact span{font-size:13px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:320px 1fr;gap:22px}
-    h2{font-size:16px;margin:18px 0 10px 0;text-transform:uppercase;letter-spacing:.06em;color:#111827}
-    .card{border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px;background:#FFFFFF}
-    ul{margin:8px 0 0 16px;padding:0}
-    li{margin:6px 0}
-    .kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .grid{display:grid;grid-template-columns:300px 1fr;gap:28px}
+    h2{font-size:15px;margin:14px 0 8px 0;text-transform:uppercase;letter-spacing:.05em;color:#111827}
+    .card{border:1px solid var(--line);border-radius:8px;padding:20px 22px 16px;background:#FFFFFF;margin-bottom:16px;}
+    ul{margin:6px 0 0 14px;padding:0}
+    li{margin:4px 0}
+    .kpi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
     .kpi .pill{background:rgba(61,220,132,.12);border:1px solid var(--accent);color:#064E3B;padding:6px 10px;border-radius:999px;font-size:12.5px}
-    .role{display:flex;justify-content:space-between;gap:12px}
+    .role{display:flex;justify-content:space-between;gap:8px}
     .role b{color:#0b2239}
     .when{color:var(--muted);font-size:13px;white-space:nowrap}
-    .stack{color:#0b2239;font-size:12.5px;margin-top:6px}
-    .links{margin-top:8px;font-size:13px}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,Monaco,monospace;font-size:12.5px}
+    .stack{color:#0b2239;font-size:12px;margin-top:4px}
+    .links{margin-top:6px;font-size:13px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,Monaco,monospace;font-size:12px}
     /* Print (A4) */
     @media print{
       .page{border:none;margin:0;padding:0}
@@ -67,6 +67,7 @@
         <span>📍 Seoul, KR</span>
         <span>📧 s.conast@gmail.com</span>
         <span>📝 <a href="/blog/index.html">Blog</a></span>
+        <span>🌐 <a href="/portfolio.html">Portfolio</a></span>
       </div>
     </header>
 
@@ -160,7 +161,7 @@
           <h2>Selected Projects</h2>
 
           <div style="margin-bottom:12px">
-            <div class="role"><b>Klip (가상자산 관리 앱)</b><span class="when">2025.05–현재</span></div>
+            <div class="role"><b>Klip (가상자산 관리 앱)</b><span class="when">2025.05–2025.08</span></div>
             <ul>
               <li>멀티체인 지원 확장 (Bitcoin/Tron/Solana/EVM)</li>
               <li>ABC Wallet 모듈 재사용(≈70%)로 개발 리드타임 단축</li>
