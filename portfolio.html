@@ -25,14 +25,14 @@
     a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
     a:hover{border-bottom-color:var(--ink)}
     /* Layout */
-    .wrap{display:grid;grid-template-columns:280px 1fr;gap:28px;max-width:1200px;margin:0 auto;padding:24px}
+    .wrap{display:grid;grid-template-columns:280px 1fr;gap:32px;max-width:1200px;margin:0 auto;padding:40px}
     aside{position:sticky;top:18px;height:max-content;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);box-shadow:var(--shadow)}
     main{display:flex;flex-direction:column;gap:28px}
-    section{border:1px solid var(--line);border-radius:18px;padding:20px 18px;background:var(--card);box-shadow:var(--shadow)}
+    section{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--card);box-shadow:var(--shadow)}
     h1,h2{margin:0}
     h2{font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
     .muted{color:var(--muted)}
-    .k{color:#064E3B}
+    .k{color:var(--ink)}
     /* Sidebar */
     .me{display:flex;gap:14px;align-items:center;margin-bottom:14px}
     .me img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--accent)}
@@ -48,6 +48,9 @@
     .btn * { color: var(--ink); }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.08), transparent); }
+    /* Ensure text is readable in both themes */
+    section, .card, nav a, .pill, .chip, .stack, .label, .when, h1, h2, h3, h4, p, li { color: var(--ink); }
+    .muted { color: var(--muted); }
     .btn.primary{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,220,132,.25) inset}
     .toggle{cursor:pointer}
     /* Hero */
@@ -62,11 +65,13 @@
     .col-8{grid-column:span 8}
     .col-12{grid-column:span 12}
     /* Cards */
-    .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(148,163,184,.06)}
+    .card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:rgba(148,163,184,.06)}
+    #experience .card{margin-bottom:16px}
+    #experience .card:last-child{margin-bottom:0}
     .row{display:flex;gap:12px;justify-content:space-between}
     .when{color:var(--muted);font-size:12.5px;white-space:nowrap}
-    ul{margin:6px 0 0 18px}
-    li{margin:6px 0}
+    ul{margin:6px 0 0 0;padding-left:16px}
+    li{margin:4px 0}
     .stack{font-size:12.5px;color:var(--ink);margin-top:6px}
     /* Projects */
     .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -117,6 +122,42 @@
     /* Lightbox: text-only mode (no image) */
     .lb-body.noimg{grid-template-columns:1fr}
     .lb-body.noimg .lb-image{display:none}
+
+    /* ===== Resume-Enrichment ===== */
+    .statbar{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:12px}
+    .stat{grid-column:span 3;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:rgba(148,163,184,.06)}
+    .stat b{font-size:18px;display:block}
+    .split-2{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .split-2 > .left{grid-column:span 6}
+    .split-2 > .right{grid-column:span 6}
+    .case{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(148,163,184,.06)}
+    .case h3{margin:0 0 6px 0}
+    .meta{display:grid;grid-template-columns:140px 1fr;gap:6px;font-size:13px;margin-top:6px}
+    .meta div{padding:4px 0;border-bottom:1px dashed var(--line)}
+    .meta div:nth-child(2n){border-left:1px dashed var(--line);padding-left:10px}
+    .lead{font-weight:600}
+    .download{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .download a{border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+    @media (max-width:1000px){
+      .stat{grid-column:span 6}
+      .split-2 > .left,.split-2 > .right{grid-column:span 12}
+    }
+    /* ===== Case Compare & Mini Charts ===== */
+    .cmp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(148,163,184,.06)}
+    .cmp h4{margin:0 0 8px 0;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+    .cmp table{width:100%;border-collapse:collapse;font-size:13px}
+    .cmp th,.cmp td{padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:middle}
+    .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none}
+    .cmp th{width:180px;text-align:left;color:var(--muted);font-weight:600}
+    .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-left:6px;background:rgba(148,163,184,.08)}
+    .delta.up{color:#16A34A}
+    .delta.down{color:#DC2626}
+    .bars{display:grid;grid-template-columns:220px auto 18px 220px auto;align-items:center;gap:8px}
+    .bar{width:100%;position:relative;height:10px;background:rgba(148,163,184,.14);border-radius:999px;overflow:hidden}
+    .bar span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .label{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+    .arr{opacity:.7;text-align:center}
+    .note{color:var(--muted);font-size:12px;margin-top:6px}
   </style>
 </head>
 <body>
@@ -135,6 +176,11 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#strengths">Strengths</a></li>
+          <li><a href="#techfocus">Tech Focus</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#casestudies">Case Studies</a></li>
+          <li><a href="#resume">Resume</a></li>
 <!--          <li><a href="#gallery">Gallery</a></li>-->
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -177,6 +223,12 @@
               <li>앱 평점 4.1 → 4.5</li>
             </ul>
           </div>
+        </div>
+        <div class="statbar">
+          <div class="stat"><b>8+ yrs</b><span class="muted">Android 경험</span></div>
+          <div class="stat"><b>+74%</b><span class="muted">DAU 성장</span></div>
+          <div class="stat"><b>−20%</b><span class="muted">크래시/메모리</span></div>
+          <div class="stat"><b>★ 4.5</b><span class="muted">스토어 평점</span></div>
         </div>
       </section>
 
@@ -226,6 +278,18 @@
           <ul>
             <li>MVVM 도입·모듈 설계로 품질/유지보수성 향상</li>
             <li>Rx/Flow 네트워킹, ExoPlayer·PDF 뷰어 구현</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="row"><b>개인 프로젝트 (Bakon)</b><span class="when">2018.05–2018.11</span></div>
+          <ul>
+            <li>액션캠–Android 연동 실시간 스트리밍 시스템</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="row"><b>이스터버니 / 무빙키</b><span class="when">2016.06–2017.08</span></div>
+          <ul>
+            <li>원더플·틸트코드 앱 개발/유지보수</li>
           </ul>
         </div>
       </section>
@@ -298,6 +362,196 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section id="strengths">
+        <h2>Core Strengths</h2>
+        <div class="grid">
+          <div class="col-12 card">
+            <ul>
+              <li>Clean Architecture로 확장 가능한 모듈 설계</li>
+              <li>Compose 최적화(@Stable/@Immutable, trace, JankStats)</li>
+              <li>KeyStore·Biometric·MPC 기반 보안 설계</li>
+              <li>테스트 자동화 &amp; CI/CD로 품질 지표 개선</li>
+              <li>사용자 플로우 중심의 UX 리디자인</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="techfocus">
+        <h2>Technical Focus</h2>
+        <div class="grid">
+          <div class="col-12 card">
+            <ul>
+              <li><b>Compose 성능:</b> @Stable/@Immutable, remember/key, recomposition trace, JankStats</li>
+              <li><b>보안:</b> Android KeyStore, BiometricPrompt, MPC 키 분산, 해시 서명 파이프라인</li>
+              <li><b>데이터:</b> Room/Proto DataStore, 캐시 우선 &amp; 네트워크 동기화</li>
+              <li><b>아키텍처:</b> UI/Domain/Data, DIP, Repository/UseCase, 모듈화</li>
+              <li><b>테스팅/배포:</b> JUnit/Mockito/Espresso, GitHub Actions, R8/Proguard</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education &amp; Certifications</h2>
+        <div class="split-2">
+          <div class="left card">
+            <b>서경대학교</b>
+            <div class="muted">컴퓨터과학과 학사 · 2010.02–2016.06</div>
+          </div>
+          <div class="right card">
+            <ul>
+              <li>정보처리기능사 (2000.10)</li>
+              <li>워드프로세서 2급 (1999.11)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="casestudies">
+        <h2>Case Studies</h2>
+        <div class="grid">
+          <div class="col-12 case">
+            <h3>ABC Wallet — 멀티체인·Compose 전환</h3>
+            <div class="meta">
+              <div class="lead">목표</div><div>첫 거래까지 걸리는 시간 단축, 안정적 확장성 확보</div>
+              <div class="lead">역할</div><div>안드로이드 리드 · 아키텍처 설계 · 코드 리뷰 가이드</div>
+              <div class="lead">접근</div><div>Repository/UseCase 재구성, Compose &amp; JankStats 기반 성능 튜닝, Room 캐싱</div>
+              <div class="lead">성과</div><div>5분 내 첫 거래, DAU +74%, UI +30% · 메모리 −20%, 크래시 −20%</div>
+            </div>
+            <div class="cmp">
+              <h4>전/후 비교</h4>
+              <table>
+                <tr>
+                  <th>첫 거래 소요시간</th>
+                  <td class="bars">
+                    <div class="bar"><span style="width:100%"></span></div>
+                    <div class="label">3분</div>
+                    <span class="arr">→</span>
+                    <div class="bar"><span style="width:33%"></span></div>
+                    <div class="label">1분 <span class="badge delta.down">−67%</span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>리컴포지션(회)</th>
+                  <td class="bars">
+                    <div class="bar"><span style="width:100%"></span></div>
+                    <div class="label">≈40</div>
+                    <span class="arr">→</span>
+                    <div class="bar"><span style="width:75%"></span></div>
+                    <div class="label">≈30 <span class="badge delta.down">약 −25~30%</span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>메모리 사용량</th>
+                  <td class="bars">
+                    <div class="bar"><span style="width:100%"></span></div>
+                    <div class="label">Baseline</div>
+                    <span class="arr">→</span>
+                    <div class="bar"><span style="width:80%"></span></div>
+                    <div class="label">−20% <span class="badge delta.down">개선</span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>크래시율</th>
+                  <td class="bars">
+                    <div class="bar"><span style="width:100%"></span></div>
+                    <div class="label">~1.9%</div>
+                    <span class="arr">→</span>
+                    <div class="bar"><span style="width:80%"></span></div>
+                    <div class="label">~1.5% <span class="badge delta.down">−20%</span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>DAU</th>
+                  <td class="bars">
+                    <div class="bar"><span style="width:79%"></span></div>
+                    <div class="label">≈2,700</div>
+                    <span class="arr">→</span>
+                    <div class="bar"><span style="width:100%"></span></div>
+                    <div class="label">≈3,400 <span class="badge delta.up">+26%</span></div>
+                  </td>
+                </tr>
+              </table>
+              <div class="note">※ 상대/정규화된 지표 표현(1.00× 기준). 실제 수치는 팀 내부 대시보드 기준.</div>
+            </div>
+          </div>
+          <div class="col-12 case">
+            <h3>Klip — ABC 모듈 재사용으로 리드타임 단축</h3>
+            <div class="meta">
+              <div class="lead">목표</div><div>기존 UX 유지하며 멀티체인 확장</div>
+              <div class="lead">역할</div><div>모듈 재사용 전략 설계(≈70%), 통합 테스트 파이프라인 구축</div>
+              <div class="lead">접근</div><div>공통 모듈화 · 인터페이스 기반 DI · 기능 플래그로 점진 배포</div>
+              <div class="lead">성과</div><div>개발 리드타임 대폭 단축 · 릴리즈 리스크 감소</div>
+            </div>
+            <div class="cmp">
+              <h4>전/후 비교</h4>
+              <table>
+                <tr>
+                  <th>모듈 재사용률</th>
+                  <td>약 11,000 LOC 중 8,000 LOC 재사용 (≈73%)</td>
+                </tr>
+                <tr>
+                  <th>릴리즈 리스크</th>
+                  <td>
+                    High → Low <span class="badge">점진 배포/테스트 강화</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>개발 리드타임</th>
+                  <td>
+                    감소 <span class="badge">공통 모듈화/DI</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="col-12 case">
+            <h3>이코오롱 멤버십 — 리스트/페이징 최적화</h3>
+            <div class="meta">
+              <div class="lead">목표</div><div>무한 스크롤 성능과 안정성 개선</div>
+              <div class="lead">역할</div><div>주요 화면 리팩터링 · 데이터 로딩 최적화</div>
+              <div class="lead">접근</div><div>커스텀 페이징, 배치 로딩, GPS 매장 찾기 성능 개선</div>
+              <div class="lead">성과</div><div>스크롤 끊김 현상 해소, 대량 데이터 로딩 시간 단축</div>
+            </div>
+            <div class="cmp">
+              <h4>전/후 비교</h4>
+              <table>
+                <tr>
+                  <th>지연시간(체감 로딩)</th>
+                  <td>
+                    감소 <span class="badge delta.up">배치 로딩/캐싱</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>스크롤 끊김</th>
+                  <td>
+                    High → Low <span class="badge">페이징 최적화</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>안정성</th>
+                  <td>
+                    개선 <span class="badge">데이터 로딩 최적화</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume">
+        <h2>Resume</h2>
+        <div class="card">
+          <p class="muted">원페이지 요약본과 상세 포트폴리오 버전을 다운로드/열람할 수 있어요.</p>
+          <div class="download">
+            <a href="/resume_2.html" class="btn">📄 One‑Pager (HTML)</a>
+            <a href="portfolio.html" class="btn">🌐 Portfolio (HTML)</a>
+          </div>
         </div>
       </section>
 
@@ -385,6 +639,7 @@
         document.documentElement.style.setProperty('--bg','#0B1220');
         document.documentElement.style.setProperty('--card','#0F172A');
         document.documentElement.style.setProperty('--ink','#E5E7EB');
+        document.documentElement.style.setProperty('--muted','#A3B0C2');
         document.documentElement.style.setProperty('--line','rgba(148,163,184,.2)');
         document.documentElement.style.setProperty('--shadow','0 10px 30px rgba(2,6,23,.35)');
       }else{
@@ -392,6 +647,7 @@
         document.documentElement.style.setProperty('--bg','#FFFFFF');
         document.documentElement.style.setProperty('--card','#FFFFFF');
         document.documentElement.style.setProperty('--ink','#0F172A');
+        document.documentElement.style.setProperty('--muted','#475569');
         document.documentElement.style.setProperty('--line','#E2E8F0');
         document.documentElement.style.setProperty('--shadow','0 10px 20px rgba(2,6,23,.08)');
       }
