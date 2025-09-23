@@ -76,13 +76,16 @@
     /* Projects */
     .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
     .filter{cursor:pointer}
-    .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;align-items:start}
     .project{grid-column:span 6;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(148,163,184,.06)}
+    .project{cursor:pointer}
     .project img{width:100%;height:180px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
     .project .pad{padding:12px}
+    .project .links a{cursor:auto}
     .tagbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
     .tag{font-size:12px;border:1px dashed var(--line);border-radius:999px;padding:4px 8px}
     .project .links{margin-top:8px;font-size:13px}
+    .project:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     /* Gallery */
     .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
     .gallery img{grid-column:span 4;width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
@@ -180,7 +183,7 @@
           <li><a href="#techfocus">Tech Focus</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#casestudies">Case Studies</a></li>
-          <li><a href="#resume">Resume</a></li>
+<!--          <li><a href="#resume">Resume</a></li>-->
 <!--          <li><a href="#gallery">Gallery</a></li>-->
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -199,7 +202,7 @@
     <main>
       <section id="about" class="hero">
         <h1>사용자 중심으로 문제를 정의하고 해결합니다.</h1>
-        <div class="subtitle">Jetpack Compose · Clean Architecture · MPC/KeyStore 보안 · 성능 최적화</div>
+        <div class="subtitle">Jetpack Compose · Clean Architecture · KeyStore 보안 · 성능 최적화</div>
         <div class="tags">
           <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">MVVM</span>
           <span class="chip">Coroutine/Flow</span><span class="chip">Hilt</span><span class="chip">Room/Proto DS</span>
@@ -297,68 +300,89 @@
       <section id="projects">
         <h2>Projects</h2>
         <div class="filters">
-          <button class="pill filter" data-filter="all">All</button>
-          <button class="pill filter" data-filter="android">Android</button>
-          <button class="pill filter" data-filter="web">Web</button>
-          <button class="pill filter" data-filter="tools">Tools</button>
+          <button class="pill filter primary" data-filter="all" aria-pressed="true">All</button>
+          <button class="pill filter" data-filter="android" aria-pressed="false">Android</button>
+          <button class="pill filter" data-filter="web" aria-pressed="false">Web</button>
+          <button class="pill filter" data-filter="tools" aria-pressed="false">Tools</button>
         </div>
         <div class="projects" id="projectGrid">
           <!-- Klip -->
           <article class="project" data-tags="android wallet blockchain">
-            <img src="asset/klip-cover.webp" alt="Klip cover" onerror="this.style.display='none'">
+            <img src="asset/klip-cover.webp" alt="Klip cover" loading="lazy" onerror="this.style.display='none'">
             <div class="pad">
               <div class="row"><b>Klip — 멀티체인 가상자산 지갑</b><span class="when">2025.05–2025.08</span></div>
               <p class="muted">Bitcoin/Tron/Solana/EVM 통합, ABC Wallet 모듈 재사용(≈70%)로 리드타임 단축.</p>
               <div class="tagbar">
                 <span class="tag">Kotlin</span><span class="tag">Clean Arch</span><span class="tag">Hilt</span><span class="tag">Room</span>
               </div>
-              <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=com.klipwallet.app">Play Store</a></div>
+              <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=com.klipwallet.app" target="_blank" rel="noopener">Play Store</a></div>
             </div>
           </article>
           <!-- ABC Wallet -->
           <article class="project" data-tags="android wallet blockchain">
-            <img src="asset/abcwallet-cover.webp" alt="ABC Wallet cover" onerror="this.style.display='none'">
+            <img src="asset/abcwallet-cover.webp" alt="ABC Wallet cover" loading="lazy" onerror="this.style.display='none'">
             <div class="pad">
               <div class="row"><b>ABC Wallet — 멀티모듈 지갑</b><span class="when">2024.03–2025.05</span></div>
               <p class="muted">Compose UI, 멀티체인 통합, UX 단순화로 5분 내 첫 거래/DAU +74%.</p>
               <div class="tagbar">
                 <span class="tag">Compose</span><span class="tag">KeyStore</span><span class="tag">Biometric</span><span class="tag">JankStats</span>
               </div>
-              <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=io.myabcwallet.mpc">Play Store</a></div>
+              <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=io.myabcwallet.mpc" target="_blank" rel="noopener">Play Store</a></div>
             </div>
           </article>
           <!-- JinModule -->
           <article class="project" data-tags="tools android">
-            <img src="asset/jinmodule-cover.webp" alt="JinModule cover" onerror="this.style.display='none'">
+            <img src="asset/jinmodule-cover.webp" alt="JinModule cover" loading="lazy" onerror="this.style.display='none'">
             <div class="pad">
               <div class="row"><b>JinModule — 생산성 모듈</b><span class="when">2019.08–2022.08</span></div>
               <p class="muted">신규 프로젝트 부트스트랩 80% 단축, 공통 네트워킹/미디어 유틸.</p>
               <div class="tagbar">
                 <span class="tag">Kotlin</span><span class="tag">Retrofit</span><span class="tag">ExoPlayer</span>
               </div>
-              <div class="links">🔗 <a href="https://github.com/jin-sin/JinModule">GitHub</a></div>
+              <div class="links">🔗 <a href="https://github.com/jin-sin/JinModule" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </article>
           <!-- Blog -->
           <article class="project" data-tags="web">
-            <img src="asset/blog-cover.webp" alt="Blog cover" onerror="this.style.display='none'">
+            <img src="asset/blog-cover.webp" alt="Blog cover" loading="lazy" onerror="this.style.display='none'">
             <div class="pad">
               <div class="row"><b>기술 블로그 — SPA</b><span class="when">2025.04–</span></div>
               <p class="muted">해시 라우팅 기반 SPA, 마크다운 렌더링/간단 CRUD.</p>
               <div class="tagbar">
                 <span class="tag">HTML/CSS</span><span class="tag">JS</span><span class="tag">Marked</span>
               </div>
-              <div class="links">🔗 <a href="/blog/index.html">Blog</a></div>
+              <div class="links">🔗 <a href="/blog/index.html" target="_blank" rel="noopener">Blog</a></div>
             </div>
           </article>
           <!-- Ekolon -->
           <article class="project" data-tags="android">
-            <img src="asset/ekolonscreen.webp" alt="Ekolon screen" />
+            <img src="asset/ekolonscreen.webp" alt="Ekolon screen" loading="lazy" />
             <div class="pad">
               <div class="row"><b>이코오롱 멤버십</b><span class="when">2020.11–2021.03</span></div>
               <p class="muted">커스텀 페이징/무한 스크롤 최적화, GPS 매장 찾기.</p>
               <div class="tagbar">
                 <span class="tag">Kotlin</span><span class="tag">Room</span><span class="tag">Retrofit</span>
+              </div>
+            </div>
+          </article>
+          <!-- Bakon (개인 프로젝트) -->
+          <article class="project" data-tags="android tools">
+            <div class="pad">
+              <div class="row"><b>Bakon — 액션캠 실시간 스트리밍</b><span class="when">2018.05–2018.11</span></div>
+              <p class="muted">액션캠–Android 연동 실시간 스트리밍 시스템. 네트워크/미디어 파이프라인 설계.</p>
+              <div class="tagbar">
+                <span class="tag">Kotlin</span><span class="tag">ExoPlayer</span><span class="tag">Networking</span>
+              </div>
+              <div class="links">🔗 <a href="https://github.com/jin-sin/BakonProto" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+          </article>
+          <!-- 원더플·틸트코드 -->
+          <article class="project" data-tags="android">
+            <div class="pad">
+              <div class="row"><b>원더플 · 틸트코드</b><span class="when">2016.06–2017.08</span></div>
+              <p class="muted">기존 앱 기능 개발/유지보수, 안정성 개선 및 코드 베이스 정리.</p>
+              <div class="tagbar">
+                <span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">Retrofit</span>
               </div>
             </div>
           </article>
@@ -372,7 +396,7 @@
             <ul>
               <li>Clean Architecture로 확장 가능한 모듈 설계</li>
               <li>Compose 최적화(@Stable/@Immutable, trace, JankStats)</li>
-              <li>KeyStore·Biometric·MPC 기반 보안 설계</li>
+              <li>KeyStore·Biometric 기반 보안 설계</li>
               <li>테스트 자동화 &amp; CI/CD로 품질 지표 개선</li>
               <li>사용자 플로우 중심의 UX 리디자인</li>
             </ul>
@@ -386,7 +410,7 @@
           <div class="col-12 card">
             <ul>
               <li><b>Compose 성능:</b> @Stable/@Immutable, remember/key, recomposition trace, JankStats</li>
-              <li><b>보안:</b> Android KeyStore, BiometricPrompt, MPC 키 분산, 해시 서명 파이프라인</li>
+              <li><b>보안:</b> Android KeyStore, BiometricPrompt</li>
               <li><b>데이터:</b> Room/Proto DataStore, 캐시 우선 &amp; 네트워크 동기화</li>
               <li><b>아키텍처:</b> UI/Domain/Data, DIP, Repository/UseCase, 모듈화</li>
               <li><b>테스팅/배포:</b> JUnit/Mockito/Espresso, GitHub Actions, R8/Proguard</li>
@@ -544,16 +568,16 @@
         </div>
       </section>
 
-      <section id="resume">
-        <h2>Resume</h2>
-        <div class="card">
-          <p class="muted">원페이지 요약본과 상세 포트폴리오 버전을 다운로드/열람할 수 있어요.</p>
-          <div class="download">
-            <a href="/resume_2.html" class="btn">📄 One‑Pager (HTML)</a>
-            <a href="portfolio.html" class="btn">🌐 Portfolio (HTML)</a>
-          </div>
-        </div>
-      </section>
+<!--      <section id="resume">-->
+<!--        <h2>Resume</h2>-->
+<!--        <div class="card">-->
+<!--          <p class="muted">원페이지 요약본과 상세 포트폴리오 버전을 다운로드/열람할 수 있어요.</p>-->
+<!--          <div class="download">-->
+<!--            <a href="/resume_2.html" class="btn">📄 One‑Pager (HTML)</a>-->
+<!--            <a href="portfolio.html" class="btn">🌐 Portfolio (HTML)</a>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </section>-->
 
 <!--      <section id="gallery">-->
 <!--        <h2>Gallery</h2>-->
@@ -652,18 +676,33 @@
         document.documentElement.style.setProperty('--shadow','0 10px 20px rgba(2,6,23,.08)');
       }
     });
-    // Project filters
+    // Project filters (a11y)
     const grid=document.getElementById('projectGrid');
-    document.querySelectorAll('.filter').forEach(btn=>{
+    const filterBtns = document.querySelectorAll('.filter');
+    filterBtns.forEach(btn=>{
       btn.addEventListener('click',()=>{
         const f=btn.dataset.filter;
-        document.querySelectorAll('.filter').forEach(b=>b.classList.remove('primary'));
+        filterBtns.forEach(b=>{ b.classList.remove('primary'); b.setAttribute('aria-pressed','false'); });
         btn.classList.add('primary');
+        btn.setAttribute('aria-pressed','true');
+
         [...grid.children].forEach(card=>{
-          if(f==='all'){ card.style.display='block'; return; }
           const tags=(card.dataset.tags||'').toLowerCase();
-          card.style.display = tags.includes(f) ? 'block' : 'none';
+          const show = (f==='all') || tags.includes(f);
+          card.style.display = show ? '' : 'none';
+          card.setAttribute('aria-hidden', show ? 'false' : 'true');
+          card.tabIndex = show ? 0 : -1;
         });
+      });
+    });
+    // Make project cards keyboard-activatable
+    [...grid.children].forEach(card => {
+      if(!card.hasAttribute('tabindex')) card.tabIndex = 0;
+      card.addEventListener('keydown', (e)=>{
+        if(e.key==='Enter' || e.key===' '){
+          e.preventDefault();
+          card.click();
+        }
       });
     });
 
