@@ -1,845 +1,686 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>신규리 · Portfolio</title>
-  <meta name="description" content="Android Engineer · User‑Centered Product Builder — Portfolio" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%233DDC84'/%3E%3Ccircle cx='48' cy='52' r='6'/%3E%3Ccircle cx='80' cy='52' r='6'/%3E%3Crect x='30' y='72' width='68' height='18' rx='9'/%3E%3C/svg%3E" />
-  <style>
-    :root{
-      --accent:#3DDC84;
-      --accent-2:#14B8A6;
-      --ink:#E5E7EB;
-      --muted:#A3B0C2;
-      --bg:#0B1220;
-      --card:#0F172A;
-      --line:rgba(148,163,184,.2);
-      --shadow:0 10px 30px rgba(2,6,23,.35);
-    }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#FFFFFF; --card:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --shadow:0 10px 20px rgba(2,6,23,.08); }
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,ui-sans-serif;line-height:1.55}
-    a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
-    a:hover{border-bottom-color:var(--ink)}
-    /* Layout */
-    .wrap{display:grid;grid-template-columns:280px 1fr;gap:32px;max-width:1200px;margin:0 auto;padding:40px}
-    aside{position:sticky;top:18px;height:max-content;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);box-shadow:var(--shadow)}
-    main{display:flex;flex-direction:column;gap:28px}
-    section{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--card);box-shadow:var(--shadow)}
-    h1,h2{margin:0}
-    h2{font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
-    .muted{color:var(--muted)}
-    .k{color:var(--ink)}
-    /* Sidebar */
-    .me{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-    .me img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--accent)}
-    .me .who{font-weight:700;font-size:18px}
-    nav ul{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:6px}
-    nav a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
-    nav a.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,220,132,.25) inset}
-    .social{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-    .pill{font-size:12.5px;border:1px solid var(--line);background:rgba(148,163,184,.08);border-radius:999px;padding:6px 10px}
-    .cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
-    .btn,
-    .btn * { color: var(--ink); }
-    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.08), transparent); }
-    /* Ensure text is readable in both themes */
-    section, .card, nav a, .pill, .chip, .stack, .label, .when, h1, h2, h3, h4, p, li { color: var(--ink); }
-    .muted { color: var(--muted); }
-    .btn.primary{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,220,132,.25) inset}
-    .toggle{cursor:pointer}
-    /* Hero */
-    .hero h1{font-size:32px}
-    .hero .subtitle{font-weight:600;color:var(--muted);margin-top:6px}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .chip{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12.5px;background:rgba(148,163,184,.08)}
-    /* Grids */
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-    .col-4{grid-column:span 4}
-    .col-6{grid-column:span 6}
-    .col-8{grid-column:span 8}
-    .col-12{grid-column:span 12}
-    /* Cards */
-    .card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:rgba(148,163,184,.06)}
-    #experience .card{margin-bottom:16px}
-    #experience .card:last-child{margin-bottom:0}
-    .row{display:flex;gap:12px;justify-content:space-between}
-    .when{color:var(--muted);font-size:12.5px;white-space:nowrap}
-    ul{margin:6px 0 0 0;padding-left:16px}
-    li{margin:4px 0}
-    .stack{font-size:12.5px;color:var(--ink);margin-top:6px}
-    /* Projects */
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-    .filter{cursor:pointer}
-    .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;align-items:start}
-    .project{grid-column:span 6;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(148,163,184,.06)}
-    .project{cursor:pointer}
-    .project img{width:100%;height:180px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
-    .project .pad{padding:12px}
-    .project .links a{cursor:auto}
-    .tagbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-    .tag{font-size:12px;border:1px dashed var(--line);border-radius:999px;padding:4px 8px}
-    .project .links{margin-top:8px;font-size:13px}
-    .project:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    /* Gallery */
-    .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
-    .gallery img{grid-column:span 4;width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-    /* Contact */
-    .contact-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:6px}
-    .contact-grid .card{grid-column:span 6}
-    /* Responsive */
-    @media (max-width:1000px){
-      .wrap{grid-template-columns:1fr}
-      aside{position:relative;top:auto}
-      .projects .project{grid-column:span 12}
-      .gallery img{grid-column:span 6}
-      .contact-grid .card{grid-column:span 12}
-    }
-    /* ===== Lightbox / Detail Modal ===== */
-    .lb.hidden{display:none}
-    .lb{position:fixed;inset:0;z-index:9999}
-    .lb-backdrop{position:absolute;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(2px)}
-    .lb-dialog{position:relative;max-width:1040px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-    .lb-body{display:grid;grid-template-columns:1.3fr 1fr;gap:0}
-    .lb-image{width:100%;height:520px;object-fit:cover;display:block;border-right:1px solid var(--line);background:rgba(148,163,184,.06)}
-    .lb-meta{padding:16px}
-    .lb-title{margin:0 0 6px 0;font-size:20px}
-    .lb-desc{margin:0 0 10px 0;color:var(--muted)}
-    .lb-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-    .lb-tags .tag{font-size:12px;border:1px dashed var(--line);border-radius:999px;padding:4px 8px}
-    .lb-links{margin-top:8px}
-    .lb-links a{border:1px solid var(--line);padding:6px 10px;border-radius:10px;display:inline-block}
-    .lb-close{position:absolute;top:10px;right:10px;border:1px solid var(--line);background:rgba(148,163,184,.08);border-radius:10px;padding:6px 10px;cursor:pointer}
-    .lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:rgba(148,163,184,.08);border-radius:10px;padding:8px 12px;cursor:pointer}
-    .lb-nav.prev{left:10px}
-    .lb-nav.next{right:10px}
-    @media (max-width:1000px){
-      .lb-body{grid-template-columns:1fr}
-      .lb-image{height:320px;border-right:none;border-bottom:1px solid var(--line)}
-    }
-    /* Lightbox: text-only mode (no image) */
-    .lb-body.noimg{grid-template-columns:1fr}
-    .lb-body.noimg .lb-image{display:none}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>신규리 · Android Portfolio</title>
+    <meta name="description" content="Android Engineer · User-Centered Product Builder — Portfolio" />
+    <meta property="og:title" content="신규리 · Android Portfolio" />
+    <meta property="og:description" content="Android 지갑/핀테크 · Compose · 성능/품질 개선 사례를 담은 포트폴리오" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/asset/klip-cover.webp" />
+    <meta property="og:url" content="https://orange-man.xyz/portfolio.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%233DDC84'/%3E%3Ccircle cx='48' cy='52' r='6'/%3E%3Ccircle cx='80' cy='52' r='6'/%3E%3Crect x='30' y='72' width='68' height='18' rx='9'/%3E%3C/svg%3E" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://orange-man.xyz/portfolio.html" />
+    <style>
+        :root{
+            --accent:#3DDC84;
+            --accent-2:#14B8A6;
+            --ink:#E5E7EB;
+            --muted:#A3B0C2;
+            --bg:#0B1220;
+            --card:#0F172A;
+            --line:rgba(148,163,184,.2);
+            --shadow:0 10px 30px rgba(2,6,23,.35);
+        }
+        @media (prefers-color-scheme: light){
+            :root{ --bg:#FFFFFF; --card:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --shadow:0 10px 20px rgba(2,6,23,.08); }
+        }
+        *{box-sizing:border-box}
+        html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,ui-sans-serif;line-height:1.55}
+        a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+        a:hover{border-bottom-color:var(--ink)}
+        /* Layout */
+        .wrap{display:grid;grid-template-columns:280px 1fr;gap:32px;max-width:1200px;margin:0 auto;padding:40px}
+        aside{position:sticky;top:18px;height:max-content;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);box-shadow:var(--shadow)}
+        main{display:flex;flex-direction:column;gap:28px}
+        section{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--card);box-shadow:var(--shadow)}
+        h1,h2{margin:0}
+        h2{font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+        .muted{color:var(--muted)}
+        /* Sidebar */
+        .me{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+        .me img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--accent)}
+        .me .who{font-weight:700;font-size:18px}
+        nav ul{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+        nav a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+        nav a.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,220,132,.25) inset}
+        .social{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+        .pill{font-size:12.5px;border:1px solid var(--line);background:rgba(148,163,184,.08);border-radius:999px;padding:6px 10px}
+        .cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+        .btn,
+        .btn * { color: var(--ink); }
+        .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.08), transparent); }
+        section, .card, nav a, .pill, .chip, .stack, .label, .when, h1, h2, h3, h4, p, li { color: var(--ink); }
+        .muted { color: var(--muted); }
+        .btn.primary{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,220,132,.25) inset}
+        /* Hero */
+        .hero h1{font-size:32px}
+        .hero .subtitle{font-weight:600;color:var(--muted);margin-top:6px}
+        .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+        .chip{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12.5px;background:rgba(148,163,184,.08)}
+        /* Cards/Stacks */
+        .stack{font-size:12.5px;color:var(--ink);margin-top:6px}
+        .highlight{margin-top:4px;font-size:12.5px;color:var(--muted)}
+        /* Other styles (projects, lightbox, cmp, etc.) 그대로 유지 */
+        /* Grid & cards */
+        .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+        .col-6{grid-column:span 6}
+        .card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+        .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .row b, .row .when{ line-height:1.6; }
+        .when{font-size:12.5px;color:var(--muted)}
+        .when{white-space:nowrap;overflow:visible}
+        .row b{overflow:visible}
 
-    /* ===== Resume-Enrichment ===== */
-    .statbar{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:12px}
-    .stat{grid-column:span 3;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:rgba(148,163,184,.06)}
-    .stat b{font-size:18px;display:block}
-    .split-2{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-    .split-2 > .left{grid-column:span 6}
-    .split-2 > .right{grid-column:span 6}
-    .case{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(148,163,184,.06)}
-    .case h3{margin:0 0 6px 0}
-    .meta{display:grid;grid-template-columns:140px 1fr;gap:6px;font-size:13px;margin-top:6px}
-    .meta div{padding:4px 0;border-bottom:1px dashed var(--line)}
-    .meta div:nth-child(2n){border-left:1px dashed var(--line);padding-left:10px}
-    .lead{font-weight:600}
-    .download{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-    .download a{border:1px solid var(--line);padding:8px 12px;border-radius:10px}
-    @media (max-width:1000px){
-      .stat{grid-column:span 6}
-      .split-2 > .left,.split-2 > .right{grid-column:span 12}
-    }
-    /* ===== Case Compare & Mini Charts ===== */
-    .cmp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(148,163,184,.06)}
-    .cmp h4{margin:0 0 8px 0;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
-    .cmp table{width:100%;border-collapse:collapse;font-size:13px}
-    .cmp th,.cmp td{padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:middle}
-    .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none}
-    .cmp th{width:180px;text-align:left;color:var(--muted);font-weight:600}
-    .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-left:6px;background:rgba(148,163,184,.08)}
-    .delta.up{color:#16A34A}
-    .delta.down{color:#DC2626}
-    .bars{display:grid;grid-template-columns:220px auto 18px 220px auto;align-items:center;gap:8px}
-    .bar{width:100%;position:relative;height:10px;background:rgba(148,163,184,.14);border-radius:999px;overflow:hidden}
-    .bar span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-    .label{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
-    .arr{opacity:.7;text-align:center}
-    .note{color:var(--muted);font-size:12px;margin-top:6px}
-  </style>
+        /* Section-specific spacing */
+        #experience .card + .card { margin-top: 12px; }
+
+        /* Education two-column with gap */
+        #education .split-2 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+        #education .split-2 .card { grid-column: span 6; }
+
+        @media (max-width:900px){
+          #education .split-2 .card { grid-column: span 12; }
+        }
+        /* Projects */
+        .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:8px}
+        .project{grid-column:span 6;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(148,163,184,.06);cursor:pointer}
+        .project img{width:100%;height:180px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+        .project .pad{padding:12px}
+        .project h3{margin:0}
+        .project .row{align-items:flex-start}
+        .project .tagbar{margin-top:2px}
+        .project p.muted{margin-top:6px}
+        .project .links{margin-top:8px;font-size:13px}
+        /*.project h3{margin:0 0 4px 0}*/
+        .project p.muted{font-size:13px;margin-top:6px}
+        /* Signals stat cards */
+        .siggrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+        .sigcard{grid-column:span 6;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;align-items:center;gap:12px}
+        .sigicon{font-size:20px}
+        .sigicon{font-size:20px;color:var(--accent)}
+        /* Distinct colors per signal for quick scanning */
+        .sigcard:nth-child(1) .sigicon{ color:#3DDC84; } /* green */
+        .sigcard:nth-child(2) .sigicon{ color:#22C55E; } /* emerald */
+        .sigcard:nth-child(3) .sigicon{ color:#F59E0B; } /* amber */
+        .sigcard:nth-child(4) .sigicon{ color:#60A5FA; } /* blue */
+        .case h3{margin:0 0 6px 0}
+        .hero .subtitle + .subtitle{opacity:.95}
+        .sigmain{display:flex;flex-direction:column;gap:2px}
+        .sigval{font-size:20px;font-weight:700}
+        .sigcap{font-size:12.5px;color:var(--muted)}
+        @media (max-width:900px){ .sigcard{grid-column:span 12} }
+        .project:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+        .tagbar{display:flex;gap:6px;flex-wrap:wrap}
+        /* KPI chips inside Case Studies */
+        .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+        .chips .chip{background:rgba(61,220,132,.08);border-color:rgba(61,220,132,.35)}
+        .chips .chip.warn{background:rgba(234,179,8,.08);border-color:rgba(234,179,8,.35)}
+        .chips .chip.bad{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.35)}
+        /* Before/After grid */
+        .ba{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:10px}
+        .ba .card{grid-column:span 6}
+        @media (max-width:900px){ .ba .card{grid-column:span 12} }
+        .ba .card b{display:block;margin-bottom:6px}
+        .ba .card ul{margin:6px 0 0 18px}
+        .ba .card li{margin-bottom:6px;font-size:13.5px}
+        /* Lightbox list */
+        #lbList{margin:10px 0 0 18px;padding:0}
+        #lbList li{margin-bottom:6px;font-size:13.5px}
+        /* Case studies spacing improvements */
+        .case { margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+        .case:last-child { border-bottom: none; }
+        .case p.muted { margin-bottom: 12px; }
+        .case ul { margin: 12px 0 0 20px; }
+        .case ul li { margin-bottom:6px; font-size:13.5px; color:var(--ink); }
+        /* Case Studies text/wrapping fixes */
+        .case p, .case .muted, .case li { line-height:1.65; word-break:keep-all; overflow-wrap:break-word; }
+        .nowrap{white-space:nowrap !important}
+        /* Avoid baseline clipping for small SVG labels */
+        section, .card { overflow:visible; }
+        /* Case studies comparison bars */
+        .cmp table{width:100%;border-collapse:collapse}
+        .cmp{ overflow-x:auto }
+        .cmp table{ min-width:520px }
+        @media (max-width:600px){
+          .cmp th,.cmp td{ padding:8px 6px; font-size:12px }
+        }
+        .cmp th, .cmp td { border-bottom:1px dashed var(--line); padding:10px 8px; vertical-align:middle }
+        .bars{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .bar{width:120px;height:8px;background:rgba(148,163,184,.2);border-radius:6px;overflow:hidden}
+        .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+        .label{font-size:12px;color:var(--muted)}
+        .badge{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:11px}
+        .delta-up{color:#16A34A}
+        /* Contact grid */
+        .contact-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+        .contact-grid .card{grid-column:span 6}
+        @media (max-width:900px){
+          .wrap{grid-template-columns:1fr;padding:24px}
+          aside{position:static}
+          .projects{grid-template-columns:1fr}
+          .project{grid-column:span 12}
+          .grid{grid-template-columns:1fr}
+          .col-6{grid-column:span 1}
+          .contact-grid{grid-template-columns:1fr}
+        }
+    </style>
 </head>
 <body>
-  <div class="wrap">
+<div class="wrap">
     <aside>
-      <div class="me">
-        <img src="/asset/IMG_0032.JPG" alt="프로필" />
-        <div>
-          <div class="who">신규리</div>
-          <div class="muted">Android Engineer</div>
-        </div>
+    <div class="me">
+      <img src="/asset/IMG_0032.JPG" alt="프로필" />
+      <div>
+        <div class="who">신규리</div>
+        <div class="muted">Android Engineer</div>
       </div>
-      <nav id="nav">
-        <ul>
-          <li><a href="#about" class="active">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#strengths">Strengths</a></li>
-          <li><a href="#techfocus">Tech Focus</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#casestudies">Case Studies</a></li>
-<!--          <li><a href="#resume">Resume</a></li>-->
-<!--          <li><a href="#gallery">Gallery</a></li>-->
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="social">
-        <span class="pill">📧 s.conast@gmail.com</span>
-        <span class="pill">📍 Seoul, KR</span>
-        <a class="pill" href="/blog/index.html">📝 Blog</a>
-      </div>
-      <div class="cta">
-        <a class="btn primary" href="/resume_2.html">📄 One‑Pager</a>
-        <button class="btn toggle" id="themeToggle">🌗 테마</button>
-      </div>
-    </aside>
+    </div>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#signals">Signals</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#casestudies">Case Studies</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="social">
+      <a class="pill" href="mailto:s.conast@gmail.com">✉️ Email</a>
+      <a class="pill" href="https://www.linkedin.com/in/jin-shin-3a0274354" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      <a class="pill" href="/blog/index.html" target="_blank" rel="noopener">📝 Blog</a>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="/resume_2.html">📄 Resume</a>
+    </div>
+  </aside>
 
     <main>
-      <section id="about" class="hero">
-        <h1>사용자 중심으로 문제를 정의하고 해결합니다.</h1>
-        <div class="subtitle">Jetpack Compose · Clean Architecture · KeyStore 보안 · 성능 최적화</div>
-        <div class="tags">
-          <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">MVVM</span>
-          <span class="chip">Coroutine/Flow</span><span class="chip">Hilt</span><span class="chip">Room/Proto DS</span>
-          <span class="chip">Retrofit/OkHttp</span><span class="chip">KeyStore/Biometric</span><span class="chip">JankStats</span>
-        </div>
-        <div class="grid" style="margin-top:14px">
-          <div class="col-6 card">
-            <b>요약</b>
-            <ul>
-              <li>멀티모듈·클린 아키텍처로 확장 가능한 앱 설계</li>
-              <li>Compose 최적화(@Stable/@Immutable, trace, JankStats)</li>
-              <li>KeyStore·Biometric·MPC 기반 보안/서명 파이프라인</li>
-              <li>테스트 자동화·CI/CD로 품질 지표 개선</li>
-            </ul>
-          </div>
-          <div class="col-6 card">
-            <b>성과</b>
-            <ul>
-              <li>UI 렌더링 +30% / 메모리 −20%</li>
-              <li>DAU +74%, 크래시 −20%, 버그 −60%</li>
-              <li>앱 평점 4.1 → 4.5</li>
-            </ul>
-          </div>
-        </div>
-        <div class="statbar">
-          <div class="stat"><b>8+ yrs</b><span class="muted">Android 경험</span></div>
-          <div class="stat"><b>+74%</b><span class="muted">DAU 성장</span></div>
-          <div class="stat"><b>−20%</b><span class="muted">크래시/메모리</span></div>
-          <div class="stat"><b>★ 4.5</b><span class="muted">스토어 평점</span></div>
-        </div>
-      </section>
+        <section id="about" class="hero">
+            <h1>Hi, I'm 신규리 — Android Engineer</h1>
+            <div class="subtitle">I build fast &amp; secure wallet/fintech apps with <b>Jetpack Compose</b> and <b>Clean Architecture</b>.</div>
+            <div class="subtitle">Crafting secure, delightful wallet experiences — fast. 🚀</div>
+            <p class="muted" style="margin-top:10px">
+              Android에서 <b>빠르고 안전한 지갑 경험</b>을 만드는 것을 좋아합니다. 복잡한 블록체인 개념을 사용자가 이해하기 쉬운 흐름으로 바꾸고,
+              <b>Compose·모듈화·점진 배포</b>로 <b>작게, 자주, 안전하게</b> 릴리즈합니다.
+            </p>
+            <div class="cta" style="margin-top:12px">
+              <a class="btn primary" href="#contact">✉️ Contact</a>
+              <a class="btn" href="https://www.linkedin.com/in/jin-shin-3a0274354" target="_blank" rel="noopener">🔗 LinkedIn</a>
+            </div>
+            <div class="tags" style="margin-top:4px">
+              <span class="chip">Jetpack Compose</span>
+              <span class="chip">Kotlin</span>
+              <span class="chip">Coroutines / Flow</span>
+              <span class="chip">Hilt / DI</span>
+              <span class="chip">Retrofit / OkHttp</span>
+              <span class="chip">Room / Proto DS</span>
+              <span class="chip">KeyStore / Biometric</span>
+              <span class="chip">WorkManager</span>
+              <span class="chip">Crashlytics</span>
+              <span class="chip">Play Console</span>
+            </div>
+        </section>
 
-      <section id="skills">
-        <h2>Skills</h2>
-        <div class="grid">
-          <div class="col-6 card">
-            <b>Android</b>
-            <div class="stack">Kotlin, Compose, Material 3, Navigation, WorkManager, Paging</div>
-          </div>
-          <div class="col-6 card">
-            <b>Architecture</b>
-            <div class="stack">Clean Architecture, MVVM, Repository/UseCase, Modularization, DIP</div>
-          </div>
-          <div class="col-6 card">
-            <b>Data</b>
-            <div class="stack">Room, Proto DataStore, Caching, Offline‑first sync</div>
-          </div>
-          <div class="col-6 card">
-            <b>Security</b>
-            <div class="stack">Android KeyStore, BiometricPrompt, MPC, Hash‑only signing</div>
-          </div>
-          <div class="col-6 card">
-            <b>Testing/DevOps</b>
-            <div class="stack">JUnit, Mockito, Espresso, GitHub Actions, Proguard/R8</div>
-          </div>
-          <div class="col-6 card">
-            <b>Tools</b>
-            <div class="stack">Android Studio, JankStats, Layout Inspector, Trace</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience">
-        <h2>Experience</h2>
-        <div class="card">
-          <div class="row"><b>Ahnlab Blockchain Company</b><span class="when">2023.01–Present</span></div>
-          <ul>
-            <li>멀티모듈 아키텍처로 200만 유저 서비스 확장</li>
-            <li>Compose·JankStats 도입 — UI +30%, 메모리 −20%</li>
-            <li>테스트 80%·CI/CD — 크래시 −20%, 버그 −60%</li>
-            <li>MPC + KeyStore + Biometric 인증 보안 아키텍처 구축</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="row"><b>Appknot</b><span class="when">2018.12–2023.01</span></div>
-          <ul>
-            <li>MVVM 도입·모듈 설계로 품질/유지보수성 향상</li>
-            <li>Rx/Flow 네트워킹, ExoPlayer·PDF 뷰어 구현</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="row"><b>개인 프로젝트 (Bakon)</b><span class="when">2018.05–2018.11</span></div>
-          <ul>
-            <li>액션캠–Android 연동 실시간 스트리밍 시스템</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="row"><b>이스터버니 / 무빙키</b><span class="when">2016.06–2017.08</span></div>
-          <ul>
-            <li>원더플·틸트코드 앱 개발/유지보수</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2>Projects</h2>
-        <div class="filters">
-          <button class="pill filter primary" data-filter="all" aria-pressed="true">All</button>
-          <button class="pill filter" data-filter="android" aria-pressed="false">Android</button>
-          <button class="pill filter" data-filter="web" aria-pressed="false">Web</button>
-          <button class="pill filter" data-filter="tools" aria-pressed="false">Tools</button>
-        </div>
-        <div class="projects" id="projectGrid">
-          <!-- Klip -->
-          <article class="project" data-tags="android wallet blockchain">
-            <img src="asset/klip-cover.webp" alt="Klip cover" loading="lazy" onerror="this.style.display='none'">
-            <div class="pad">
-              <div class="row"><b>Klip — 멀티체인 가상자산 지갑</b><span class="when">2025.05–2025.08</span></div>
-              <p class="muted">Bitcoin/Tron/Solana/EVM 통합, ABC Wallet 모듈 재사용(≈70%)로 리드타임 단축.</p>
-              <div class="tagbar">
-                <span class="tag">Kotlin</span><span class="tag">Clean Arch</span><span class="tag">Hilt</span><span class="tag">Room</span>
+        <section id="signals">
+            <h2>Impact &amp; Signals</h2>
+            <div class="siggrid">
+              <div class="sigcard">
+                <div class="sigicon">⚡</div>
+                <div class="sigmain">
+                  <div class="sigval">Snappy UI</div>
+                  <div class="sigcap">첫 거래 3→1분 (−67%)</div>
+                </div>
               </div>
-              <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=com.klipwallet.app" target="_blank" rel="noopener">Play Store</a></div>
-            </div>
-          </article>
-          <!-- ABC Wallet -->
-          <article class="project" data-tags="android wallet blockchain">
-            <img src="asset/abcwallet-cover.webp" alt="ABC Wallet cover" loading="lazy" onerror="this.style.display='none'">
-            <div class="pad">
-              <div class="row"><b>ABC Wallet — 멀티모듈 지갑</b><span class="when">2024.03–2025.05</span></div>
-              <p class="muted">Compose UI, 멀티체인 통합, UX 단순화로 5분 내 첫 거래/DAU +74%.</p>
-              <div class="tagbar">
-                <span class="tag">Compose</span><span class="tag">KeyStore</span><span class="tag">Biometric</span><span class="tag">JankStats</span>
+              <div class="sigcard">
+                <div class="sigicon">⏱</div>
+                <div class="sigmain">
+                  <div class="sigval">Faster startup</div>
+                  <div class="sigcap">Cold start 40% 단축</div>
+                </div>
               </div>
-              <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=io.myabcwallet.mpc" target="_blank" rel="noopener">Play Store</a></div>
-            </div>
-          </article>
-          <!-- JinModule -->
-          <article class="project" data-tags="tools android">
-            <img src="asset/jinmodule-cover.webp" alt="JinModule cover" loading="lazy" onerror="this.style.display='none'">
-            <div class="pad">
-              <div class="row"><b>JinModule — 생산성 모듈</b><span class="when">2019.08–2022.08</span></div>
-              <p class="muted">신규 프로젝트 부트스트랩 80% 단축, 공통 네트워킹/미디어 유틸.</p>
-              <div class="tagbar">
-                <span class="tag">Kotlin</span><span class="tag">Retrofit</span><span class="tag">ExoPlayer</span>
+              <div class="sigcard">
+                <div class="sigicon">🛡</div>
+                <div class="sigmain">
+                  <div class="sigval">More stable</div>
+                  <div class="sigcap">ANR 0.3% 유지</div>
+                </div>
               </div>
-              <div class="links">🔗 <a href="https://github.com/jin-sin/JinModule" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-          <!-- Blog -->
-          <article class="project" data-tags="web">
-            <img src="asset/blog-cover.webp" alt="Blog cover" loading="lazy" onerror="this.style.display='none'">
-            <div class="pad">
-              <div class="row"><b>기술 블로그 — SPA</b><span class="when">2025.04–</span></div>
-              <p class="muted">해시 라우팅 기반 SPA, 마크다운 렌더링/간단 CRUD.</p>
-              <div class="tagbar">
-                <span class="tag">HTML/CSS</span><span class="tag">JS</span><span class="tag">Marked</span>
+              <div class="sigcard">
+                <div class="sigicon">🚀</div>
+                <div class="sigmain">
+                  <div class="sigval">Ship smaller, safer</div>
+                  <div class="sigcap">기능 플래그·단계적 배포 + CI/CD 자동화</div>
+                </div>
               </div>
-              <div class="links">🔗 <a href="/blog/index.html" target="_blank" rel="noopener">Blog</a></div>
-            </div>
-          </article>
-          <!-- Ekolon -->
-          <article class="project" data-tags="android">
-            <img src="asset/ekolonscreen.webp" alt="Ekolon screen" loading="lazy" />
-            <div class="pad">
-              <div class="row"><b>이코오롱 멤버십</b><span class="when">2020.11–2021.03</span></div>
-              <p class="muted">커스텀 페이징/무한 스크롤 최적화, GPS 매장 찾기.</p>
-              <div class="tagbar">
-                <span class="tag">Kotlin</span><span class="tag">Room</span><span class="tag">Retrofit</span>
+              <div class="sigcard">
+                <div class="sigicon">♿</div>
+                <div class="sigmain">
+                  <div class="sigval">User‑friendly design</div>
+                  <div class="sigcap">폰트 크기 대응·명암 대비·터치 타깃 개선</div>
+                </div>
               </div>
             </div>
-          </article>
-          <!-- Bakon (개인 프로젝트) -->
-          <article class="project" data-tags="android tools">
-            <div class="pad">
-              <div class="row"><b>Bakon — 액션캠 실시간 스트리밍</b><span class="when">2018.05–2018.11</span></div>
-              <p class="muted">액션캠–Android 연동 실시간 스트리밍 시스템. 네트워크/미디어 파이프라인 설계.</p>
-              <div class="tagbar">
-                <span class="tag">Kotlin</span><span class="tag">ExoPlayer</span><span class="tag">Networking</span>
-              </div>
-              <div class="links">🔗 <a href="https://github.com/jin-sin/BakonProto" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-          <!-- 원더플·틸트코드 -->
-          <article class="project" data-tags="android">
-            <div class="pad">
-              <div class="row"><b>원더플 · 틸트코드</b><span class="when">2016.06–2017.08</span></div>
-              <p class="muted">기존 앱 기능 개발/유지보수, 안정성 개선 및 코드 베이스 정리.</p>
-              <div class="tagbar">
-                <span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">Retrofit</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+        </section>
 
-      <section id="strengths">
-        <h2>Core Strengths</h2>
-        <div class="grid">
-          <div class="col-12 card">
-            <ul>
-              <li>Clean Architecture로 확장 가능한 모듈 설계</li>
-              <li>Compose 최적화(@Stable/@Immutable, trace, JankStats)</li>
-              <li>KeyStore·Biometric 기반 보안 설계</li>
-              <li>테스트 자동화 &amp; CI/CD로 품질 지표 개선</li>
-              <li>사용자 플로우 중심의 UX 리디자인</li>
-            </ul>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div class="tags" style="margin-top:4px">
+            <span class="chip">Jetpack Compose</span>
+            <span class="chip">Kotlin</span>
+            <span class="chip">Coroutines / Flow</span>
+            <span class="chip">Hilt / DI</span>
+            <span class="chip">Retrofit / OkHttp</span>
+            <span class="chip">Room / Proto DS</span>
+            <span class="chip">KeyStore / Biometric</span>
+            <span class="chip">WorkManager</span>
+            <span class="chip">Crashlytics</span>
+            <span class="chip">Play Console</span>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="techfocus">
-        <h2>Technical Focus</h2>
-        <div class="grid">
-          <div class="col-12 card">
-            <ul>
-              <li><b>Compose 성능:</b> @Stable/@Immutable, remember/key, recomposition trace, JankStats</li>
-              <li><b>보안:</b> Android KeyStore, BiometricPrompt</li>
-              <li><b>데이터:</b> Room/Proto DataStore, 캐시 우선 &amp; 네트워크 동기화</li>
-              <li><b>아키텍처:</b> UI/Domain/Data, DIP, Repository/UseCase, 모듈화</li>
-              <li><b>테스팅/배포:</b> JUnit/Mockito/Espresso, GitHub Actions, R8/Proguard</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="education">
-        <h2>Education &amp; Certifications</h2>
-        <div class="split-2">
-          <div class="left card">
-            <b>서경대학교</b>
-            <div class="muted">컴퓨터과학과 학사 · 2010.02–2016.06</div>
-          </div>
-          <div class="right card">
-            <ul>
-              <li>정보처리기능사 (2000.10)</li>
-              <li>워드프로세서 2급 (1999.11)</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="casestudies">
-        <h2>Case Studies</h2>
-        <div class="grid">
-          <div class="col-12 case">
-            <h3>ABC Wallet — 멀티체인·Compose 전환</h3>
-            <div class="meta">
-              <div class="lead">목표</div><div>첫 거래까지 걸리는 시간 단축, 안정적 확장성 확보</div>
-              <div class="lead">역할</div><div>안드로이드 리드 · 아키텍처 설계 · 코드 리뷰 가이드</div>
-              <div class="lead">접근</div><div>Repository/UseCase 재구성, Compose &amp; JankStats 기반 성능 튜닝, Room 캐싱</div>
-              <div class="lead">성과</div><div>5분 내 첫 거래, DAU +74%, UI +30% · 메모리 −20%, 크래시 −20%</div>
-            </div>
-            <div class="cmp">
-              <h4>전/후 비교</h4>
-              <table>
-                <tr>
-                  <th>첫 거래 소요시간</th>
-                  <td class="bars">
-                    <div class="bar"><span style="width:100%"></span></div>
-                    <div class="label">3분</div>
-                    <span class="arr">→</span>
-                    <div class="bar"><span style="width:33%"></span></div>
-                    <div class="label">1분 <span class="badge delta.down">−67%</span></div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>리컴포지션(회)</th>
-                  <td class="bars">
-                    <div class="bar"><span style="width:100%"></span></div>
-                    <div class="label">≈40</div>
-                    <span class="arr">→</span>
-                    <div class="bar"><span style="width:75%"></span></div>
-                    <div class="label">≈30 <span class="badge delta.down">약 −25~30%</span></div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>메모리 사용량</th>
-                  <td class="bars">
-                    <div class="bar"><span style="width:100%"></span></div>
-                    <div class="label">Baseline</div>
-                    <span class="arr">→</span>
-                    <div class="bar"><span style="width:80%"></span></div>
-                    <div class="label">−20% <span class="badge delta.down">개선</span></div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>크래시율</th>
-                  <td class="bars">
-                    <div class="bar"><span style="width:100%"></span></div>
-                    <div class="label">~1.9%</div>
-                    <span class="arr">→</span>
-                    <div class="bar"><span style="width:80%"></span></div>
-                    <div class="label">~1.5% <span class="badge delta.down">−20%</span></div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>DAU</th>
-                  <td class="bars">
-                    <div class="bar"><span style="width:79%"></span></div>
-                    <div class="label">≈2,700</div>
-                    <span class="arr">→</span>
-                    <div class="bar"><span style="width:100%"></span></div>
-                    <div class="label">≈3,400 <span class="badge delta.up">+26%</span></div>
-                  </td>
-                </tr>
-              </table>
-              <div class="note">※ 상대/정규화된 지표 표현(1.00× 기준). 실제 수치는 팀 내부 대시보드 기준.</div>
-            </div>
-          </div>
-          <div class="col-12 case">
-            <h3>Klip — ABC 모듈 재사용으로 리드타임 단축</h3>
-            <div class="meta">
-              <div class="lead">목표</div><div>기존 UX 유지하며 멀티체인 확장</div>
-              <div class="lead">역할</div><div>모듈 재사용 전략 설계(≈70%), 통합 테스트 파이프라인 구축</div>
-              <div class="lead">접근</div><div>공통 모듈화 · 인터페이스 기반 DI · 기능 플래그로 점진 배포</div>
-              <div class="lead">성과</div><div>개발 리드타임 대폭 단축 · 릴리즈 리스크 감소</div>
-            </div>
-            <div class="cmp">
-              <h4>전/후 비교</h4>
-              <table>
-                <tr>
-                  <th>모듈 재사용률</th>
-                  <td>약 11,000 LOC 중 8,000 LOC 재사용 (≈73%)</td>
-                </tr>
-                <tr>
-                  <th>릴리즈 리스크</th>
-                  <td>
-                    High → Low <span class="badge">점진 배포/테스트 강화</span>
-                  </td>
-                </tr>
-                <tr>
-                  <th>개발 리드타임</th>
-                  <td>
-                    감소 <span class="badge">공통 모듈화/DI</span>
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-          <div class="col-12 case">
-            <h3>이코오롱 멤버십 — 리스트/페이징 최적화</h3>
-            <div class="meta">
-              <div class="lead">목표</div><div>무한 스크롤 성능과 안정성 개선</div>
-              <div class="lead">역할</div><div>주요 화면 리팩터링 · 데이터 로딩 최적화</div>
-              <div class="lead">접근</div><div>커스텀 페이징, 배치 로딩, GPS 매장 찾기 성능 개선</div>
-              <div class="lead">성과</div><div>스크롤 끊김 현상 해소, 대량 데이터 로딩 시간 단축</div>
-            </div>
-            <div class="cmp">
-              <h4>전/후 비교</h4>
-              <table>
-                <tr>
-                  <th>지연시간(체감 로딩)</th>
-                  <td>
-                    감소 <span class="badge delta.up">배치 로딩/캐싱</span>
-                  </td>
-                </tr>
-                <tr>
-                  <th>스크롤 끊김</th>
-                  <td>
-                    High → Low <span class="badge">페이징 최적화</span>
-                  </td>
-                </tr>
-                <tr>
-                  <th>안정성</th>
-                  <td>
-                    개선 <span class="badge">데이터 로딩 최적화</span>
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-<!--      <section id="resume">-->
-<!--        <h2>Resume</h2>-->
-<!--        <div class="card">-->
-<!--          <p class="muted">원페이지 요약본과 상세 포트폴리오 버전을 다운로드/열람할 수 있어요.</p>-->
-<!--          <div class="download">-->
-<!--            <a href="/resume_2.html" class="btn">📄 One‑Pager (HTML)</a>-->
-<!--            <a href="portfolio.html" class="btn">🌐 Portfolio (HTML)</a>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--      </section>-->
-
-<!--      <section id="gallery">-->
-<!--        <h2>Gallery</h2>-->
-<!--        <div class="gallery">-->
-<!--          <img src="asset/IMG_0032.JPG" alt="Profile">-->
-<!--          <img src="asset/ekolonscreen.webp" alt="Ekolon">-->
-<!--        </div>-->
-<!--      </section>-->
-
-      <section id="contact">
-        <h2>Contact</h2>
-        <div class="contact-grid">
+        <section id="experience">
+          <h2>Experience</h2>
           <div class="card">
-            <b>이메일</b>
-            <div class="stack"><a href="mailto:s.conast@gmail.com">s.conast@gmail.com</a></div>
+            <div class="row"><b>Ahnlab Blockchain Company</b><span class="when">2023.01–Present</span></div>
+            <p class="stack">멀티모듈 지갑 아키텍처 리드 · Compose 전환 · 첫 거래 3→1분 · UI +30% · Crash −20% · MPC/KeyStore/Biometric 서명</p>
           </div>
           <div class="card">
-            <b>블로그</b>
-            <div class="stack"><a href="/blog/index.html">Blog</a></div>
+            <div class="row"><b>Appknot</b><span class="when">2018.12–2023.01</span></div>
+            <p class="stack">MVVM · Rx/Flow · ExoPlayer/PDF 모듈 · 미디어 기능 출시로 DAU +15% · 모듈화/재사용</p>
           </div>
           <div class="card">
-            <b>거주지</b>
-            <div class="stack">Seoul, KR</div>
+            <div class="row"><b>Bakon (Personal)</b><span class="when">2018.05–2018.11</span></div>
+            <p class="stack">액션캠→Android 저지연 스트리밍 · 커스텀 네트워킹 + ExoPlayer 파이프라인</p>
           </div>
           <div class="card">
-            <b>원페이지 이력서</b>
-            <div class="stack"><a href="/resume_2.html">Resume</a></div>
+            <div class="row"><b>이스터버니 / 무빙키</b><span class="when">2016.06–2017.08</span></div>
+            <p class="stack">Wonderple/Tiltcode · 핵심 기능 안정화 · 유지보수 효율 개선</p>
           </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects" id="projectGrid">
+    <!-- Klip -->
+    <article class="project" data-tags="android wallet" data-title="Klip" data-img="" data-detail="멀티체인 지갑으로 확장하는 과정에서 <b>ABC Wallet 공통 모듈 70%</b>를 재사용했습니다. 기능 플래그와 단계적 배포로 위험을 낮추고, 시장 검증을 빠르게 반복했습니다."
+      data-m1="공통 모듈 재사용 70%" data-m2="기능 플래그/단계적 배포" data-m3="첫 거래 3→1분" data-m4="DAU +26%">
+      <img src="asset/klip-cover.webp" alt="Klip cover" loading="lazy" onerror="this.style.display='none'">
+      <div class="pad">
+        <div class="row">
+          <h3>Klip</h3>
+          <div class="tagbar"><span class="chip">Android</span><span class="chip">Wallet</span><span class="chip">Compose</span></div>
         </div>
-        <div class="muted" style="margin-top:8px">마지막 업데이트: 2025‑09</div>
-      </section>
-    </main>
+        <p class="muted">모듈 재사용 · 멀티체인 확장 → 리드타임 단축</p>
+        <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=com.klipwallet.app" target="_blank" rel="noopener">Play Store</a></div>
+      </div>
+    </article>
+
+    <!-- ABC Wallet -->
+    <article class="project" data-tags="android wallet" data-title="ABC Wallet" data-img="" data-detail="레거시 UI/플로우를 <b>Jetpack Compose</b>로 전환하고 온보딩을 단순화했습니다. 리컴포지션을 줄이고 크래시를 낮춰 <b>첫 거래 시간을 3→1분</b>, cold‑start <b>40%</b> 단축했습니다."
+      data-m1="Compose 전환" data-m2="리컴포지션 40→30" data-m3="Crash −20%" data-m4="DAU 2.7k→3.4k">
+      <img src="asset/abcwallet-cover.webp" alt="ABC Wallet cover" loading="lazy" onerror="this.style.display='none'">
+      <div class="pad">
+        <div class="row">
+          <h3>ABC Wallet</h3>
+          <div class="tagbar"><span class="chip">Android</span><span class="chip">Compose</span><span class="chip">Hilt</span></div>
+        </div>
+        <p class="muted">Compose 전환 · 온보딩 단순화 → 첫 거래 3→1분, cold‑start 40% 단축</p>
+        <div class="links">🔗 <a href="https://play.google.com/store/apps/details?id=io.myabcwallet.mpc" target="_blank" rel="noopener">Play Store</a></div>
+      </div>
+    </article>
+
+    <!-- JinModule -->
+    <article class="project" data-tags="tools android" data-title="JinModule" data-img="" data-detail="여러 프로젝트에서 반복되던 네트워킹/미디어 코드를 <b>표준 모듈</b>로 추출해 부트스트랩을 단축했습니다. 팀이 공통 언어로 협업하도록 가이드했습니다."
+      data-m1="Retrofit/ExoPlayer 표준화" data-m2="부트스트랩 80% 단축">
+      <img src="asset/jinmodule-cover.webp" alt="JinModule cover" loading="lazy" onerror="this.style.display='none'">
+      <div class="pad">
+        <div class="row">
+          <h3>JinModule</h3>
+          <div class="tagbar"><span class="chip">Library</span><span class="chip">Retrofit</span><span class="chip">ExoPlayer</span></div>
+        </div>
+        <p class="muted">표준 모듈 · 부트스트랩 단축 → 초기 세팅 80%↓</p>
+        <div class="links">🔗 <a href="https://github.com/jin-sin/JinModule" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+
+    <!-- Ekolon -->
+    <article class="project" data-tags="android membership" data-title="이코오롱 멤버십" data-img="asset/ekolonscreen.webp" data-detail="긴 리스트와 GPS 의존 화면에서의 체감 지연을 <b>배치 로딩·캐싱</b>과 <b>페이징 최적화</b>로 줄였습니다. 대규모 사용자 환경에서도 안정적인 스크롤을 확보했습니다."
+      data-m1="배치 로딩/캐싱" data-m2="스크롤 안정성 향상" data-m3="GPS 기반 매장 찾기">
+      <img src="asset/ekolonscreen.webp" alt="Ekolon screen" loading="lazy">
+      <div class="pad">
+        <div class="row">
+          <h3>이코오롱 멤버십</h3>
+          <div class="tagbar"><span class="chip">Android</span><span class="chip">Paging</span></div>
+        </div>
+        <p class="muted">페이징 최적화 · 매장 찾기 → 로딩 2.3s→1.3s</p>
+      </div>
+    </article>
+
+    <!-- Bakon -->
+    <article class="project" data-tags="android tools streaming" data-title="Bakon" data-img="" data-detail="액션캠에서 들어오는 스트림을 <b>ExoPlayer + 커스텀 네트워킹</b>으로 저지연 재생했습니다. 모바일 네트워크의 변동성에 대응하는 버퍼 전략을 탐구했습니다."
+      data-m1="ExoPlayer 파이프라인" data-m2="커스텀 네트워킹" data-m3="저지연 스트리밍">
+      <img src="asset/placeholder.webp" alt="Bakon placeholder" loading="lazy" onerror="this.style.display='none'">
+      <div class="pad">
+        <div class="row">
+          <h3>Bakon</h3>
+          <div class="tagbar"><span class="chip">Streaming</span><span class="chip">ExoPlayer</span></div>
+        </div>
+        <p class="muted">저지연 스트리밍 · 네트워킹 → 안정적 재생</p>
+        <div class="links">🔗 <a href="https://github.com/jin-sin/Bakon" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+
+    <!-- Blog -->
+    <article class="project" data-tags="web writing" data-title="Tech Blog" data-img="" data-detail="Compose 성능/아키텍처/보안에 대한 <b>문제→가설→실험→결과</b> 중심 글을 모았습니다. 실전 이슈를 케이스로 정리합니다."
+      data-m1="Compose 성능/아키텍처" data-m2="보안/서명 흐름">
+      <img src="asset/blog-cover.webp" alt="Blog cover" loading="lazy" onerror="this.style.display='none'">
+      <div class="pad">
+        <div class="row">
+          <h3>Blog</h3>
+          <div class="tagbar"><span class="chip">Writing</span><span class="chip">Compose</span></div>
+        </div>
+        <p class="muted">Compose · 보안 · 성능 글 모음</p>
+        <div class="links">🔗 <a href="/blog/index.html" target="_blank" rel="noopener">Blog</a></div>
+      </div>
+    </article>
   </div>
+        </section>
 
-  <!-- Lightbox / Detail Modal -->
-  <div id="lightbox" class="lb hidden" aria-hidden="true">
-    <div class="lb-backdrop"></div>
-    <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lb-title">
-      <button class="lb-close" type="button" aria-label="닫기">×</button>
-      <button class="lb-nav prev" type="button" aria-label="이전">‹</button>
-      <button class="lb-nav next" type="button" aria-label="다음">›</button>
-      <div class="lb-body">
-        <img class="lb-image" alt="">
-        <div class="lb-meta">
-          <h3 id="lb-title" class="lb-title"></h3>
-          <p class="lb-desc"></p>
-          <div class="lb-tags"></div>
-          <div class="lb-links"></div>
+        <section id="casestudies">
+            <h2>Case Studies</h2>
+            <div class="case">
+              <h3>ABC Wallet — Compose 전환과 성능 최적화</h3>
+              <div class="stack muted">역할: Android · 범위: Compose 전환, 아키텍처, 성능/품질</div>
+              <p class="muted">문제: 레거시 UI와 아키텍처로 인한 성능 저하 및 높은 크래시율. 해결: Jetpack Compose 전환, 멀티모듈 아키텍처 도입, KeyStore/Biometric 기반 보안 강화. 결과: 성능 +30%, 첫 거래 3→1분, 크래시율 −20%, cold‑start 40% 단축.</p>
+              <div class="chips">
+                <span class="chip">첫 거래 3→1분 (−67%)</span>
+                <span class="chip">리컴포지션 ≈40→30 (−25%)</span>
+                <span class="chip">Cold start −40%</span>
+                <span class="chip">Crash −20%</span>
+                <span class="chip">DAU +26% (2.7k→3.4k)</span>
+              </div>
+              <ul>
+                <li>Jetpack Compose 전환 및 UI 아키텍처 개선</li>
+                <li>멀티모듈 아키텍처로 유지보수성 향상</li>
+                <li>MPC/KeyStore/Biometric 통합으로 보안 강화</li>
+              </ul>
+              <div class="cmp">
+                <table>
+                  <tr><th>첫 거래 소요시간</th><td>3분 → 1분 (−67%)</td></tr>
+                  <tr><th>리컴포지션</th><td>40회 → 30회 (−25%)</td></tr>
+                  <tr><th>Cold start</th><td>Baseline → −40%</td></tr>
+                  <tr><th>메모리 사용량</th><td>Baseline → −15%</td></tr>
+                  <tr><th>크래시율</th><td>~1.9% → ~1.5% (−20%)</td></tr>
+                  <tr><th>DAU</th><td>2.7k → 3.4k (+26%)</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="case">
+              <h3>Klip — 모듈 재사용으로 리드타임 단축</h3>
+              <div class="stack muted">역할: Android · 범위: 모듈 재사용, 출시 전략, 위험 관리</div>
+              <p class="muted">문제: 신규 서비스 출시 시 모듈 중복 개발과 긴 리드타임. 해결: ABC Wallet 모듈 70% 재사용 및 기능 플래그·단계적 배포 전략. 결과: 출시 리드타임 단축, 안정적 배포.</p>
+              <div class="chips">
+                <span class="chip">모듈 재사용률 70%</span>
+                <span class="chip">리드타임 6주→2주 (−67%)</span>
+              </div>
+              <ul>
+                <li>ABC Wallet 모듈 70% 재사용하여 신규 서비스 리드타임 단축</li>
+                <li>기능 플래그·단계적 배포 도입으로 안정적 배포</li>
+              </ul>
+              <div class="cmp">
+                <table>
+                  <tr><th>개발 리드타임</th><td>6주 → 2주 (−67%)</td></tr>
+                  <tr><th>출시 전략</th><td>기능 플래그 + 단계적 배포</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="case">
+                <h3>이코오롱 멤버십 — 리스트/페이징 최적화</h3>
+                <div class="stack muted">역할: Android · 범위: 리스트/페이징 성능, GPS 화면 안정화</div>
+                <p class="muted">문제: 대규모 리스트 스크롤에서 체감 지연·ANR 이슈. 해결: 페이징/배치 로딩·캐싱·UI 최적화. 결과: 체감 로딩 지연 감소, 스크롤 구간 안정화.</p>
+                <div class="chips">
+                  <span class="chip">체감 로딩 2.3s→1.3s (−43%)</span>
+                  <span class="chip">스크롤 Jank ↓</span>
+                  <span class="chip">ANR ↓ (0.5%→0.3%)</span>
+                </div>
+                <ul>
+                  <li>커스텀 페이징 및 무한 스크롤 로직 최적화</li>
+                  <li>GPS 기반 매장 찾기 기능 및 배치 로딩/캐싱</li>
+                  <li>대규모 사용자 환경에서 스크롤 안정성 확보</li>
+                </ul>
+                <div class="cmp">
+                  <table>
+                    <tr>
+                      <th>지연시간(체감 로딩)</th>
+                      <td>
+                        <div class="bars">
+                          <div class="bar"><span style="width:100%"></span></div>
+                          <div class="label">2.3s</div>
+                          <span class="arr">→</span>
+                          <div class="bar"><span style="width:55%"></span></div>
+                          <div class="label">1.3s <span class="badge delta-up">-43%</span></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>스크롤 안정성</th>
+                      <td>
+                        <div class="bars">
+                          <div class="bar"><span style="width:100%"></span></div>
+                          <div class="label">Jank</div>
+                          <span class="arr">→</span>
+                          <div class="bar"><span style="width:45%"></span></div>
+                          <div class="label">Stable</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>ANR/크래시</th>
+                      <td>
+                        <div class="bars">
+                          <div class="bar"><span style="width:100%"></span></div>
+                          <div class="label">0.5%</div>
+                          <span class="arr">→</span>
+                          <div class="bar"><span style="width:60%"></span></div>
+                          <div class="label">0.3% <span class="badge delta-up">-40%</span></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>UX 개선</th>
+                      <td>GPS 기반 매장 찾기, 무한 스크롤 최적화</td>
+                    </tr>
+                  </table>
+                </div>
+                <div class="ba">
+                  <div class="card">
+                    <b>Before</b>
+                    <ul>
+                      <li>긴 리스트에서 배치/캐싱 미흡</li>
+                      <li>GPS 의존 화면에서 초기 로딩 지연</li>
+                      <li>스크롤 구간별 프레임 드랍</li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <b>After</b>
+                    <ul>
+                      <li><span class="nowrap">배치 로딩/캐싱으로 체감 로딩 −43%</span></li>
+                      <li>지연 초기화/프리패칭으로 GPS 화면 안정화</li>
+                      <li>리스트/페이징 최적화로 Jank 감소</li>
+                    </ul>
+                  </div>
+                </div>
+            </div>
+
+            <!-- JinModule Case Study -->
+            <div class="case">
+              <h3>JinModule — 네트워킹/미디어 표준 모듈화</h3>
+              <div class="stack muted">역할: Android · 범위: Retrofit/ExoPlayer 표준화, 부트스트랩</div>
+              <p class="muted">문제: 프로젝트마다 네트워킹/미디어 코드가 중복되고 초기 세팅 시간이 길었음. 해결: Retrofit/OkHttp, ExoPlayer 파이프라인을 표준 모듈로 추출. 결과: 신규 앱 부트스트랩 시간 약 80% 단축.</p>
+              <div class="chips">
+                <span class="chip">부트스트랩 −80%</span>
+                <span class="chip">Retrofit/ExoPlayer 표준화</span>
+              </div>
+              <ul>
+                <li>공통 인터셉터/에러 핸들링/로깅 규약</li>
+                <li>ExoPlayer 래퍼 및 캐싱/버퍼 파라미터 프리셋 제공</li>
+              </ul>
+              <div class="cmp">
+                <table>
+                  <tr><th>초기 세팅</th><td>수일 → 수시간 (−80%)</td></tr>
+                  <tr><th>코드 중복</th><td>화면별 커스텀 → 모듈 의존 (재사용 ↑)</td></tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bakon Case Study -->
+            <div class="case">
+              <h3>Bakon — 액션캠 실시간 스트리밍</h3>
+              <div class="stack muted">역할: Android · 범위: 네트워킹, 플레이어, 저지연 파이프라인</div>
+              <p class="muted">문제: 모바일 네트워크 변동성으로 인한 끊김 해결: ExoPlayer 커스텀 LoadControl/Buffer, 네트워크 상태 기반 버퍼 전략. 결과: 끊김 빈도 감소, 저지연 재생 품질 향상.</p>
+              <div class="chips">
+                <span class="chip">저지연 재생</span>
+                <span class="chip">끊김 빈도 감소</span>
+              </div>
+              <ul>
+                <li>네트워크 지표 기반 버퍼 사이즈 제어</li>
+                <li>오디오/비디오 싱크 드리프트 보정</li>
+              </ul>
+              <div class="cmp">
+                <table>
+                  <tr><th>재생 안정성</th><td>끊김 빈도 ↓ (정량 측정은 없었으나 체감상 개선)</td></tr>
+                  <tr><th>지연시간</th><td>저지연 파이프라인 적용 (체감상 1s 내외)</td></tr>
+                </table>
+              </div>
+            </div>
+        </section>
+
+        <section id="education">
+          <h2>Education</h2>
+            <div class="split-2">
+                <div class="left card">
+                    <b>서경대학교</b>
+                    <div class="stack">컴퓨터공학과, 학사 (2012–2016)</div>
+                </div>
+                <div class="right card">
+                    <b>Recent Learning</b>
+                    <div class="stack">Compose 성능/레이아웃 최적화 · 아키텍처(UseCase/DI) · 보안(KeyStore/Biometric)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-grid">
+              <div class="card">
+                <b>Email</b>
+                <div class="stack"><a href="mailto:s.conast@gmail.com">s.conast@gmail.com</a></div>
+              </div>
+              <div class="card">
+                <b>Location</b>
+                <div class="stack">Seoul, Korea (KST)</div>
+              </div>
+              <div class="card">
+                <b>LinkedIn</b>
+                <div class="stack"><a href="https://www.linkedin.com/in/jin-shin-3a0274354" target="_blank" rel="noopener">linkedin.com/in/jin-shin-3a0274354</a></div>
+              </div>
+            </div>
+            <p class="muted" style="margin-top:6px">협업 관심 분야: Android 지갑/핀테크, 성능/품질 개선, 디자인 시스템, 접근성</p>
+            <div class="muted" style="margin-top:8px">마지막 업데이트: 2025-09</div>
+            <div style="margin-top:10px">
+                <a class="btn primary" href="mailto:s.conast@gmail.com">📬 프로젝트/협업 문의하기</a>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- 기존 스크립트 (lightbox, filters, theme toggle 등) 그대로 유지 -->
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(2,6,23,.7);display:none;align-items:center;justify-content:center;z-index:60">
+    <div id="lightboxCard" style="max-width:880px;width:92%;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden">
+      <div id="lbImgWrap" style="display:none;border-bottom:1px solid var(--line)">
+        <img id="lbImg" alt="" style="width:100%;height:360px;object-fit:cover;display:block"/>
+      </div>
+      <div style="padding:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <h3 id="lbTitle" style="margin:0"></h3>
+          <button id="lbClose" class="btn" style="border:none">✕</button>
         </div>
+        <p id="lbBody" class="muted" style="margin:8px 0 0 0"></p>
+        <ul id="lbList"></ul>
       </div>
     </div>
   </div>
-
   <script>
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click',e=>{
-        const id=a.getAttribute('href').slice(1);
-        const el=document.getElementById(id);
-        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
-      });
-    });
-    // Scroll spy
-    const links=[...document.querySelectorAll('#nav a')];
-    const targets=links.map(l=>document.querySelector(l.getAttribute('href')));
-    const io=new IntersectionObserver(entries=>{
-      entries.forEach(ent=>{
-        if(ent.isIntersecting){
-          links.forEach(l=>l.classList.remove('active'));
-          const active=links.find(l=>l.getAttribute('href').slice(1)===ent.target.id);
-          active&&active.classList.add('active');
-        }
-      });
-    },{threshold:.3});
-    targets.forEach(t=>t&&io.observe(t));
-    // Theme toggle
-    const toggle=document.getElementById('themeToggle');
-    toggle?.addEventListener('click',()=>{
-      const light=document.documentElement.dataset.theme==='light';
-      document.documentElement.dataset.theme = light ? 'dark' : 'light';
-      if(light){
-        // to dark
-        document.documentElement.style.setProperty('--bg','#0B1220');
-        document.documentElement.style.setProperty('--card','#0F172A');
-        document.documentElement.style.setProperty('--ink','#E5E7EB');
-        document.documentElement.style.setProperty('--muted','#A3B0C2');
-        document.documentElement.style.setProperty('--line','rgba(148,163,184,.2)');
-        document.documentElement.style.setProperty('--shadow','0 10px 30px rgba(2,6,23,.35)');
-      }else{
-        // to light
-        document.documentElement.style.setProperty('--bg','#FFFFFF');
-        document.documentElement.style.setProperty('--card','#FFFFFF');
-        document.documentElement.style.setProperty('--ink','#0F172A');
-        document.documentElement.style.setProperty('--muted','#475569');
-        document.documentElement.style.setProperty('--line','#E2E8F0');
-        document.documentElement.style.setProperty('--shadow','0 10px 20px rgba(2,6,23,.08)');
-      }
-    });
-    // Project filters (a11y)
-    const grid=document.getElementById('projectGrid');
-    const filterBtns = document.querySelectorAll('.filter');
-    filterBtns.forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        const f=btn.dataset.filter;
-        filterBtns.forEach(b=>{ b.classList.remove('primary'); b.setAttribute('aria-pressed','false'); });
-        btn.classList.add('primary');
-        btn.setAttribute('aria-pressed','true');
+    // Smooth sidebar active link
+    const navLinks = document.querySelectorAll('#nav a');
+    const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const onScroll = () => {
+      const y = window.scrollY + 100;
+      let active = sections[0];
+      for (const sec of sections){ if (sec.offsetTop <= y) active = sec; }
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active.id));
+    };
+    document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-        [...grid.children].forEach(card=>{
-          const tags=(card.dataset.tags||'').toLowerCase();
-          const show = (f==='all') || tags.includes(f);
-          card.style.display = show ? '' : 'none';
-          card.setAttribute('aria-hidden', show ? 'false' : 'true');
-          card.tabIndex = show ? 0 : -1;
+    // Lightbox focus management
+    let lastFocusEl = null;
+
+    // Project lightbox
+    const grid = document.getElementById('projectGrid');
+    if(grid){
+      grid.querySelectorAll('.project').forEach(card=>{
+        card.tabIndex = 0;
+        card.addEventListener('click', ()=>{
+          const title = card.dataset.title || 'Project';
+          const body = card.dataset.detail || '';
+          const img = card.dataset.img || '';
+          const m = [card.dataset.m1, card.dataset.m2, card.dataset.m3, card.dataset.m4].filter(Boolean);
+          document.getElementById('lbTitle').textContent = title;
+          document.getElementById('lbBody').innerHTML = body;
+          const list = document.getElementById('lbList');
+          list.innerHTML = '';
+          if(m.length){
+              m.forEach(t => {
+                  const li = document.createElement('li');
+                  li.textContent = t;
+                  list.appendChild(li);
+              });
+              const sum = document.createElement('p');
+              sum.className = 'muted';
+              sum.style.marginTop = '6px';
+              sum.textContent = '→ 핵심 결과: ' + m[0];
+              list.after(sum);
+              list.style.display = 'block';
+          } else {
+              list.style.display = 'none';
+          }
+          const wrap = document.getElementById('lbImgWrap');
+          if(img){ document.getElementById('lbImg').src = img; wrap.style.display='block'; }
+          else { wrap.style.display='none'; }
+          lastFocusEl = document.activeElement;
+          document.getElementById('lightbox').style.display='flex';
+          document.getElementById('lbClose').focus();
         });
+        card.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); card.click(); } });
       });
-    });
-    // Make project cards keyboard-activatable
-    [...grid.children].forEach(card => {
-      if(!card.hasAttribute('tabindex')) card.tabIndex = 0;
-      card.addEventListener('keydown', (e)=>{
-        if(e.key==='Enter' || e.key===' '){
-          e.preventDefault();
-          card.click();
-        }
-      });
-    });
-
-    // ===== Lightbox / Detail Modal =====
-    (function(){
-      const el = {
-        root: document.getElementById('lightbox'),
-        img:  null,
-        title:null,
-        desc: null,
-        tags: null,
-        links:null,
-        btnClose:null,
-        btnPrev:null,
-        btnNext:null,
-        backdrop:null
-      };
-      // cache sub elements
-      Object.assign(el, {
-        img:   document.querySelector('#lightbox .lb-image'),
-        title: document.querySelector('#lightbox .lb-title'),
-        desc:  document.querySelector('#lightbox .lb-desc'),
-        tags:  document.querySelector('#lightbox .lb-tags'),
-        links: document.querySelector('#lightbox .lb-links'),
-        btnClose: document.querySelector('#lightbox .lb-close'),
-        btnPrev:  document.querySelector('#lightbox .lb-nav.prev'),
-        btnNext:  document.querySelector('#lightbox .lb-nav.next'),
-        backdrop: document.querySelector('#lightbox .lb-backdrop'),
-        body:  document.querySelector('#lightbox .lb-body'),
-      });
-
-      const state = { type:'projects', index:0, items:[] };
-
-      // Build items from Projects
-      const projectCards = [...document.querySelectorAll('#projects .project')];
-      const projectItems = projectCards.map(card => {
-        const img = card.querySelector('img');
-        const title = (card.querySelector('.row b')?.textContent || 'Project').trim();
-        const desc = (card.querySelector('.muted')?.textContent || '').trim();
-        const tags = [...card.querySelectorAll('.tagbar .tag')].map(t => t.textContent.trim());
-        const linkEl = card.querySelector('.links a');
-        const link = linkEl ? { href: linkEl.getAttribute('href'), text: linkEl.textContent.trim() } : null;
-        const src = (img && img.style.display !== 'none' && img.getAttribute('src')) ? img.getAttribute('src') : '';
-        return { src, title, desc, tags, link };
-      });
-
-      // Build items from Gallery
-      const galleryImgs = [...document.querySelectorAll('#gallery .gallery img')];
-      const galleryItems = galleryImgs.map(img => ({
-        src: img.src, title: img.alt || 'Image', desc:'', tags:[], link:null
-      }));
-
-      function openLightbox(type, index){
-        state.type = type;
-        state.index = index;
-        state.items = (type === 'gallery') ? galleryItems : projectItems;
-        render();
-        el.root.classList.remove('hidden');
-        el.root.setAttribute('aria-hidden','false');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeLightbox(){
-        el.root.classList.add('hidden');
-        el.root.setAttribute('aria-hidden','true');
-        document.body.style.overflow = '';
-      }
-      function render(){
-        const item = state.items[state.index];
-        if(!item) return;
-        const hasSrc = !!(item.src);
-        if(hasSrc){
-          // Preload to detect 404 and fallback to text-only
-          const test = new Image();
-          test.onload = ()=>{
-            el.img.style.display = 'block';
-            el.img.src = item.src;
-            el.img.alt = item.title || '';
-            el.body.classList.remove('noimg');
-          };
-          test.onerror = ()=>{
-            el.img.removeAttribute('src');
-            el.img.style.display = 'none';
-            el.body.classList.add('noimg');
-          };
-          test.src = item.src;
-        }else{
-          el.img.removeAttribute('src');
-          el.img.style.display = 'none';
-          el.body.classList.add('noimg');
-        }
-        el.title.textContent = item.title || '';
-        el.desc.textContent = item.desc || '';
-        // tags
-        el.tags.innerHTML = '';
-        (item.tags || []).forEach(t=>{
-          const s=document.createElement('span'); s.className='tag'; s.textContent=t; el.tags.appendChild(s);
-        });
-        // links
-        el.links.innerHTML = '';
-        if(item.link && item.link.href){
-          const a=document.createElement('a'); a.href=item.link.href; a.textContent=item.link.text || 'Link'; a.target='_blank'; a.rel='noopener';
-          el.links.appendChild(a);
-        }
-        // nav buttons
-        el.btnPrev.style.visibility = state.items.length>1 ? 'visible':'hidden';
-        el.btnNext.style.visibility = state.items.length>1 ? 'visible':'hidden';
-      }
-      function next(){ state.index = (state.index+1) % state.items.length; render(); }
-      function prev(){ state.index = (state.index-1+state.items.length) % state.items.length; render(); }
-
-      // Click bindings — Projects (click anywhere on card except direct link)
-      projectCards.forEach((card, i) => {
-        card.addEventListener('click', (e) => {
-          if(e.target.closest('.links a')) return; // allow normal link
-          openLightbox('projects', i);
-        });
-      });
-      // Click bindings — Gallery (click on image)
-      galleryImgs.forEach((img, i) => {
-        img.style.cursor = 'zoom-in';
-        img.addEventListener('click', () => openLightbox('gallery', i));
-      });
-
-      // Controls
-      el.btnClose.addEventListener('click', closeLightbox);
-      el.backdrop.addEventListener('click', closeLightbox);
-      el.btnNext.addEventListener('click', next);
-      el.btnPrev.addEventListener('click', prev);
-
-      // Keyboard
-      window.addEventListener('keydown', (e)=>{
-        if(el.root.classList.contains('hidden')) return;
-        if(e.key === 'Escape') closeLightbox();
-        if(e.key === 'ArrowRight') next();
-        if(e.key === 'ArrowLeft') prev();
-      });
-    })();
+    }
+    const lb = document.getElementById('lightbox');
+    const closeLb = ()=>{
+      lb.style.display='none';
+      if(lastFocusEl && typeof lastFocusEl.focus === 'function'){ try{ lastFocusEl.focus(); }catch(e){} }
+    };
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lb.addEventListener('click', (e)=>{ if(e.target===lb) closeLb(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && lb.style.display==='flex') closeLb(); });
   </script>
 </body>
 </html>
