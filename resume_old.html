@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>안드로이드 개발자 신규리 이력서</title>
+    <style>
+        :root {
+            --primary-color: #3DDC84; /* 안드로이드 녹색 */
+            --secondary-color: #083042;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            object-fit: cover;
+        }
+
+        .name-title {
+            flex-grow: 1;
+            padding-left: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 1.5em;
+            color: var(--primary-color);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .section-content {
+            padding-left: 15px;
+        }
+
+        .about-me {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .sub-list {
+            padding-left: 20px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -25px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .job-title, .degree, .project-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .company, .school, .project-tech {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .date {
+            color: #777;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-category {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .skill-category h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .skill-item {
+            background-color: var(--light-gray);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+
+        .skill-highlight {
+            background-color: rgba(61, 220, 132, 0.2);
+            border: 1px solid var(--primary-color);
+        }
+
+        .project-item {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-links {
+            margin-top: 10px;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .code-block {
+            background-color: #2d2d2d; /* 어두운 배경 */
+            color: #f8f8f2; /* 밝은 글자 색상 */
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+            font-family: 'Fira Code', 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .name-title {
+                padding: 20px 0 0 0;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+        }
+
+        .project-item img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 8px;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-content">
+            <img src="/asset/IMG_0032.JPG" alt="프로필 사진" class="profile-img">
+            <div class="name-title">
+                <h1>신규리</h1>
+                <div class="title">Android Engineer · User-Centered Product Builder (8+ yrs)</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>s.conast@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Seoul, KR</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📝</span>
+                        <a href="/blog/index.html" style="color: white; text-decoration: none;">Blog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>자기소개</h2>
+            <div class="section-content">
+                <p class="about-me">
+사용자 관점에서 문제를 정의하고 해결하는 안드로이드 개발자입니다. 최신 Android 기술(Jetpack Compose, Coroutine, Hilt 등)은 ‘사용자 가치 전달’을 위한 수단으로 활용합니다.<br>
+요구사항을 사용자 시나리오로 재해석하고, 핵심 과업 흐름을 단순화하며, 오류 예방과 명확한 피드백(로딩/에러/빈 상태)을 우선합니다.<br>
+프로젝트 전반에서는 접근 가능한 UI, 일관된 네비게이션, 예측 가능한 상태 전이 등을 지향하고, 성능 최적화는 체감 지연과 끊김을 줄이는 방향으로 수행합니다.<br>
+Klip 및 ABC Wallet에서 멀티체인 지갑, MPC 기반 보안, Compose 전환 등을 주도하며 제품 품질과 사용자 경험을 함께 개선했습니다.
+                </p>
+                <br>
+                <p><strong>주요 기술 스택:</strong><br>
+                Kotlin, Jetpack Compose, MVVM, Clean Architecture, Coroutine, Flow, Room, Proto DataStore, Hilt,<br>
+                Retrofit, Coil, JankStats, Material3, Android KeyStore, JUnit, Mockito, Espresso, GitHub Actions
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>경력사항</h2>
+            <div class="section-content">
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="job-title">Ahnlab Blockchain Company</div>
+                    <div class="date">2023.01 - Present</div>
+                    <ul>
+                        <li>Multi-module 아키텍처 설계 및 200만 유저 서비스 확장 주도</li>
+                        <li>Jetpack Compose·JankStats로 UI 렌더링 성능 30% 향상, 메모리 사용량 20% 감소</li>
+                        <li>Android 개발 가이드라인 수립 및 코드 리뷰 체계 구축으로 팀 생산성 40% 향상</li>
+                        <li>테스트 커버리지 80%·CI/CD 파이프라인 구축, 크래시율 20%·버그 60% 감소</li>
+                        <li>MPC + KeyStore + Biometric 인증 기반 보안 아키텍처 구축</li>
+                        <li>블록체인 UX 개선으로 사용자 전환율 35%·앱 평점 4.1→4.5 달성</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="job-title">Appknot</div>
+                    <div class="date">2018.12 - 2023.01</div>
+                    <ul>
+                        <li>모듈 개발 및 MVVM 패턴 도입으로 코드 품질·유지보수성 향상</li>
+                        <li>RxJava/Flow 기반 커스텀 Retrofit 응답 구조 및 ExoPlayer·PDF 뷰어 구현</li>
+                        <li>유틸 함수/Extension 제공으로 코드 중복 최소화</li>
+                        <li>Git, SourceTree 교육 및 개발 규칙 정립</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="job-title">개인 프로젝트 (Bakon)</div>
+                    <div class="date">2018.05 - 2018.11</div>
+                    <ul>
+                        <li>비대면 부동산 임장 서비스 Bakon 개발</li>
+                        <li>액션캠-Android 연동 실시간 라이브 스트리밍 시스템 구축</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="job-title">이스터버니</div>
+                    <div class="date">2016.12 - 2017.08</div>
+                    <ul>
+                        <li>원더플 앱 개발 및 유지보수</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="job-title">무빙키</div>
+                    <div class="date">2016.06 - 2016.12</div>
+                    <ul>
+                        <li>틸트코드 앱 개발</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>주요 프로젝트</h2>
+            <div class="section-content">
+                <div class="project-item">
+                    <div class="project-name">Klip (가상자산 관리 앱)</div>
+                    <div class="date">2025.05 - 현재</div>
+
+                    <h4><strong>프로젝트 개요</strong></h4>
+                    <ul class="sub-list">
+                        <li>200만 사용자 가상자산 관리 앱 Klip의 멀티체인 지원 기능 개발</li>
+                        <li>기존 EVM 계열 네트워크에서 Bitcoin, Tron, Solana 등 다양한 블록체인 네트워크로 확장</li>
+                        <li>사용자가 여러 지갑 앱을 사용해야 하는 불편함을 해소하는 통합 솔루션 구축</li>
+                    </ul>
+                    <br>
+                    <h4><strong>주요 업무</strong></h4>
+                    <ul class="sub-list">
+                        <li><strong>멀티체인 아키텍처 설계:</strong> ABC Wallet에서 개발한 Clean Architecture 기반 멀티체인 모듈을 Klip에 이식</li>
+                        <li><strong>네트워크별 모듈 구현:</strong> Bitcoin, EVM, Tron, Solana 각각의 특성에 맞는 Data Source와 Repository 개발</li>
+                        <li><strong>트랜잭션 처리 로직 통합:</strong> 네트워크별 트랜잭션 처리 방식을 Repository 패턴과 UseCase를 통해 모듈화</li>
+                        <li><strong>기존 서비스 호환성 유지:</strong> 200만 사용자가 익숙한 UI/UX를 유지하며 백그라운드에서 멀티체인 기능 제공</li>
+                    </ul>
+                    <br>
+                    <h4><strong>문제 해결과정</strong></h4>
+                    <ul class="sub-list">
+                        <li><strong>아키텍처 호환성 문제:</strong> Klip의 기존 구조와 ABC Wallet의 Clean Architecture를 최소 침입적으로 통합하기 위해 추상화 계층 설계</li>
+                        <li><strong>네트워크별 차이점 해결:</strong> 서로 다른 트랜잭션 형태와 서명 방식을 통일된 인터페이스로 추상화하여 일관성 있는 사용자 경험 제공</li>
+                        <li><strong>코드 재사용성 극대화:</strong> Clean Architecture 기반 설계를 통해 ABC Wallet 코드의 70% 재사용 달성</li>
+                    </ul>
+                    <br>
+                    <h4><strong>기여 성과/결과</strong></h4>
+                    <ul class="sub-list">
+                        <li><strong>개발 효율성 향상:</strong> 기존 코드 70% 재사용으로 개발 시간 대폭 단축</li>
+                        <li><strong>확장성 확보:</strong> 새로운 블록체인 네트워크 추가 시 최소한의 코드 변경으로 지원 가능한 구조 구축</li>
+                        <li><strong>안정성 보장:</strong> 기존 200만 사용자 서비스에 영향 없이 새로운 기능을 점진적으로 배포할 수 있는 아키텍처 설계</li>
+                        <li><strong>사용자 경험 개선:</strong> 사용자 학습 곡선 없이 다양한 블록체인 네트워크 이용 가능</li>
+                    </ul>
+                    <br>
+                    <b>주요 기술 스택</b>
+                    <div class="project-tech">
+                        Kotlin, Clean Architecture, MVVM, Repository Pattern, UseCase, Hilt, Coroutine, Flow, Retrofit, Room, Bitcoin, Solana
+                    </div>
+                    <br>
+                    <div class="project-links">
+                        <a href="https://play.google.com/store/apps/details?id=com.klipwallet.app" class="project-link">Klip 앱 스토어 보기</a>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">ABC Wallet (멀티모듈 구조의 가상자산 관리 앱)</div>
+                    <div class="date">2024.03 - 2025.05</div>
+
+                    <h4><strong>프로젝트 개요</strong></h4>
+                    <ul class="sub-list">
+                        <li>안랩 블록체인 컴퍼니의 멀티체인 가상자산 관리 앱 개발 프로젝트</li>
+                        <li>Bitcoin, Ethereum, Polygon 등 다양한 블록체인 네트워크를 하나의 앱에서 통합 관리</li>
+                        <li>MPC 기반 보안 기술과 Jetpack Compose를 활용한 최신 Android 앱 구축</li>
+                    </ul>
+                    <br>
+                    <h4><strong>주요 업무</strong></h4>
+                    <ul class="sub-list">
+                        <li><strong>App Architecture 기반 앱 설계:</strong> UI, Domain, Data Layer 3계층으로 분리하고 DIP 원칙에 따라 의존성 추상화</li>
+                        <li><strong>멀티체인 통합 시스템 구현:</strong> Bitcoin, EVM 계열 등 네트워크별 트랜잭션 처리 로직을 Repository 패턴으로 모듈화</li>
+                        <li><strong>Jetpack Compose UI 개발:</strong> 선언적 UI로 사용자 경험 개선, recomposition 최적화 및 성능 향상</li>
+                        <li><strong>다국어 지원 시스템 구현:</strong> 다양한 국가 사용자를 위한 다국어 리소스 관리 및 동적 언어 전환 기능 구현</li>
+                        <li><strong>보안 아키텍처 구현:</strong> Android KeyStore + Biometric 인증 + MPC 프로토콜 기반 보안 시스템 구축</li>
+                        <li><strong>테스트 및 CI/CD 구축:</strong> JUnit, Mockito, Espresso를 활용한 테스트 코드 작성 및 GitHub Actions 파이프라인 구축</li>
+                    </ul>
+                    <br>
+                    <h4><strong>문제 해결과정</strong></h4>
+                    <ul class="sub-list">
+                        <li><strong>블록체인 UX 복잡성 해결:</strong> 복잡한 암호화폐 거래 과정을 단순화하여 초보자도 5분 내 첫 거래 완료 가능하도록 UX 개선</li>
+                        <li><strong>사용자 실수 방지 시스템:</strong> 잘못된 주소 전송 등 빈번한 실수를 방지하기 위해 클라이언트/백엔드 이중 검증 로직 구현</li>
+                        <li><strong>Compose 성능 최적화:</strong> JankStats와 recomposition trace를 통해 UI 병목 구간을 분석하고 @Stable/@Immutable 애너테이션 적용</li>
+                        <li><strong>오프라인 지원:</strong> Room Database 캐싱으로 네트워크 불안정 환경에서도 자산 현황 확인 가능한 시스템 구축</li>
+                    </ul>
+                    <br>
+                    <h4><strong>기여 성과/결과</strong></h4>
+                    <ul class="sub-list">
+                        <li><strong>사용자 증가:</strong> MAU 5,000명, DAU 500명 달성. 기능 고도화 후 DAU 74% 증가</li>
+                        <li><strong>성능 개선:</strong> UI 렌더링 성능 30% 향상, 메모리 사용량 20% 감소</li>
+                        <li><strong>품질 향상:</strong> 테스트 커버리지 80% 달성, 크래시율 20% 감소, 버그 60% 감소</li>
+                        <li><strong>앱 평점:</strong> 앱 스토어 평점 4.5 달성 및 유지</li>
+                        <li><strong>팀 생산성:</strong> 개발 가이드라인 수립과 코드 리뷰 체계 구축으로 팀 생산성 40% 향상</li>
+                    </ul>
+                    <br>
+                    <b>아키텍처 및 설계</b>
+                    <div>
+                        <ul class="sub-list">
+                            <li>
+                                <strong>App Architecture</strong> 기반으로 <strong>UI, Domain, Data Layer</strong>를 분리하고, <strong>DIP(Dependency Inversion Principle)</strong>에 따라 각 계층의 의존성을 인터페이스로 추상화.<br>
+                                <span style="color:#555;">Repository/RemoteDataSource 등은 Hilt로 의존성 주입하여 테스트 및 유지보수 용이.</span>
+                            </li>
+                            <li>
+                                <strong>Jetpack Compose</strong>를 활용한 선언적 UI 구현. <code>@Stable</code>·<code>@Immutable</code> 애너테이션을 적용해 불필요한 recomposition 최소화.<br>
+                                <span style="color:#555;">LazyColumn, remember, key 등 Compose 성능 최적화 API를 사용자 플로우 기준으로 적용. UI 상태는 ViewModel의 StateFlow로 관리하고, recomposition trace/JankStats로 병목을 파악해 체감 지연과 끊김을 줄이는 데 집중.</span>
+                            </li>
+                            <li>
+                                <strong>Coroutine</strong> 기반 비동기 처리 최적화.<br>
+                                <span style="color:#555;">기존 AsyncTask/Callback 기반 로직을 Coroutine 및 viewModelScope로 이관, try-catch, Dispatcher 분리 등으로 앱 안정성 및 응답성 향상.</span>
+                            </li>
+                            <li>
+                                <strong>Room Database</strong>로 데이터 캐싱 및 오프라인 지원.<br>
+                                <span style="color:#555;">API 결과를 Room에 저장, 화면은 Flow로 최신 캐시/Remote 데이터 자동 갱신. 네트워크 실패 시 캐시 fallback으로 UX 안정성 확보.</span>
+                            </li>
+                            <li>
+                                <strong>JankStats, Layout Inspector</strong> 등 진단 도구 적극 도입.<br>
+                                <span style="color:#555;">Compose recomposition, Room 쿼리, 네트워크 IO 등 병목 구간을 측정·개선. Stable/Immutable 애너테이션, recomposition trace, 프레임 드랍 모니터링 등 고도화.</span>
+                            </li>
+                            <li>
+                                <strong>보안 및 민감 데이터 처리</strong>: 프라이빗키·시드 등 민감 정보는 Android KeyStore에서 직접 관리, 서명 연산은 Hash 데이터로만 수행하여 외부 노출 원천 차단.<br>
+                                <span style="color:#555;">지갑 생성/복구/서명/인증 등 모든 민감 데이터는 Biometric 인증·KeyStore 기반 암호화로 보호. MPC 프로토콜로 키 분산 저장, 서버와 end-to-end 암호화 통신.</span>
+                            </li>
+                            <li>
+                                <strong>블록체인 트랜잭션 처리</strong>: EVM 계열(GasPrice, GasLimit, Nonce) 계산을 네트워크 상태/잔고 기반으로 동적 산정. Bitcoin, Aptos 등 네트워크별 트랜잭션 서명 로직 별도 모듈화로 확장성·유지보수성 강화.<br>
+                            </li>
+                            <li>
+                                <strong>성능 및 보안 최적화</strong>: Compose recomposition 최소화, 네트워크 IO 분리, JankStats, Proguard/R8 등 다양한 진단·난독화 도구 통합.<br>
+                                <span style="color:#555;">최근에는 Compose의 @Stable/@Immutable 적용, recomposition trace, JankStats 프레임 드랍 모니터링 등 고도화 진행.</span>
+                            </li>
+                            <li>
+                                <strong>다국어 지원 시스템</strong>: 글로벌 사용자를 위한 다국어 리소스 관리 및 런타임 언어 변경 기능 구현.<br>
+                                <span style="color:#555;">Android String Resource 기반 다국어 지원, 사용자 설정에 따른 동적 언어 변경 등 글로벌 앱 개발 경험 확보.</span>
+                            </li>
+                            <li>
+                                <strong>테스트 코드 구현</strong>: JUnit, Mockito 을 활용한 단위 테스트 및 Espresso를 활용한 UI 테스트 설계 및 구현.<br>
+                                <span style="color:#555;">비즈니스 로직 검증을 위한 UseCase 단위 테스트, ViewModel 테스트 구현. Repository 계층의 Mock 객체를 활용해 네트워크 의존성 없이 테스트 가능한 구조 설계. Github Actions CI/CD 파이프라인에 테스트 자동화 통합으로 코드 품질 보장.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <br>
+                    <b>주요 기술 스택</b>
+                    <div class="project-tech">
+                        Kotlin, Jetpack Compose, Coroutine, Room, Proto DataStore, Hilt, OkHttp + Retrofit2, Kotlinx.Serialization, Github Actions, Biometric Auth, Android KeyStore, JankStats, Proguard/R8, JUnit, Mockito, Espresso
+                    </div>
+                    <br>
+                    <b>App Architecture Layered</b>
+                    <pre class="code-block">
+<code>
+UI Layer
+│
+├── MainActivity (UI 진입점)
+│   ├── ABCApp (Compose 루트)
+│   │   └── ABCNavHost (네비게이션)
+│   │       ├── HomeScreen
+│   │       ├── AssetScreen
+│   │       └── 기타 Screens...
+│   │
+│   └── MainViewModel (UI 상태 관리, Flow 기반)
+│       └── UseCase 호출 (Domain 계층 인터페이스)
+│
+Domain Layer
+│
+├── Use Cases (비즈니스 로직)
+│   ├── GetUserSettingsUseCase
+│   ├── AuthUseCase
+│   ├── PairWalletUseCase
+│   ├── BillingUseCase
+│   └── 기타 UseCase
+│
+Data Layer
+│
+├── Repository (인터페이스 추상화, DIP 원칙 적용)
+│   ├── UserDataRepository
+│   ├── AuthRepository
+│   ├── NetworkRepository
+│   ├── BillingRepository
+│   └── WalletRepository 등
+│
+└── Data Sources (Local & Remote)
+    ├─ Remote Data Source
+    │  ├── Retrofit API 서비스 (서버 데이터)
+    │  ├── Firebase Cloud Messaging (FCM)
+    │  └── Google BillingClient (결제 서버)
+    │
+    └─ Local Data Source
+        ├── NetworkDao (Room 데이터베이스)
+        ├── ProtoDataStore (로컬 저장소)
+        └── Security 모듈 (KeyStore, Biometric, MPC)
+</code>
+                    </pre>
+                    <br>
+                    <div class="project-links">
+                        <a href="https://play.google.com/store/apps/details?id=io.myabcwallet.mpc" class="project-link">ABC Wallet 앱 스토어 보기</a>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">JinModule</div>
+                    <div class="date">2019.08 - 2022.08 (운영 종료)</div>
+                    <ul class="sub-list">
+                        <li><strong>개발자 생산성 향상:</strong> 사내 개발자들이 반복적으로 작성하던 공통 코드를 모듈화하여 개발 시간을 단축. 새로운 프로젝트 시작 시 기본 설정 시간을 80% 단축</li>
+                        <li><strong>코드 품질 통일화:</strong> 각 개발자마다 다른 코드 스타일과 패턴을 통일하여 코드 리뷰 시간을 줄이고 유지보수성 향상</li>
+                        <li><strong>사용자 친화적 API 설계:</strong> 복잡한 Retrofit 설정을 단순한 메소드 호출로 단순화하고, ExoPlayer를 3줄 코드로 사용 가능하게 추상화. 신입 개발자도 쉽게 사용할 수 있도록 설계</li>
+                        <li><strong>버그 예방:</strong> 공통적으로 발생하는 Intent, Log 처리 오류를 방지하는 Extension 제공. 런타임 에러 발생률을 감소시켜 안정성 향상</li>
+                    </ul>
+                    <br>
+                    <div class="project-links">
+                        <a href="https://github.com/jin-sin/JinModule" class="project-link">JinModule GitHub Repo</a>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">이코오롱 멤버십</div>
+                    <div class="date">2020.11 - 2021.03 (퇴사 전까지 유지보수)</div>
+                    <ul class="sub-list">
+                        <li><strong>사용자 편의성 개선:</strong> 코오롱 회원들이 매장 방문 전 미리 혜택과 이벤트를 확인할 수 있도록 멤버십 앱 개발</li>
+                        <li><strong>성능 최적화:</strong> 대량의 상품 데이터를 효율적으로 로드하기 위한 커스텀 페이징 구현. 끊기지 않는 무한 스크롤로 데이터 로딩 속도 향상</li>
+                        <li><strong>매장 찾기 기능:</strong> GPS 기반 위치서비스로 가장 가까운 매장과 거리를 실시간 계산. 사용자가 매장을 찾는 시간을 크게 단축</li>
+                    </ul>
+                    <br>
+                    <b>사용기술</b>
+                    <div class="project-tech">Kotlin, Koin, DataBinding, LiveData, Coroutine, Room, Okhttp + Retrofit2,
+                        Moshi, SharedPreferences
+                    </div>
+                    <br>
+                    <b>주요화면</b>
+                    <br>
+                    <img src="asset/ekolonscreen.webp">
+                </div>
+
+                <div class="project-item">
+                  <div class="project-name">과거 프로젝트 (요약)</div>
+                  <div class="date">2016–2020</div>
+                  <ul class="sub-list">
+                    <li><strong>Bakon</strong> (2018): 액션캠–Android 연동 실시간 부동산 임장 스트리밍 PoC, 듀얼 네트워크 설계/FFmpeg NDK 포팅.</li>
+                    <li><strong>TRSquare</strong> (2018–2019): 면세점 사내 앱 고도화, 동영상 플레이어 및 오프라인 재생 도입.</li>
+                    <li><strong>TiltCode</strong> (2016): 센서·GPS 기반 위치 인증 쿠폰 앱, 기울임 제스처 인식과 부정 사용 방지 로직 구현.</li>
+                    <li><strong>그래피티 iOS</strong> (2019–2020): Swift/AVFoundation 기반 동영상 편집·재생 기능 프로토타입.</li>
+                  </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>다양한 기술 스택 경험</h2>
+            <div class="section-content">
+                <div class="project-item">
+                    <div class="project-name">AI 기반 개발 도구 적극 활용</div>
+                    <div class="date">2025년 ~ 현재</div>
+                    <p class="sub-list" style="padding-left:0; margin:0;">
+                        사용자 문제 검증과 프로토타이핑 속도를 높이기 위해 코드 생성·리팩토링 보조, 문서 초안화, 테스트 자동화를 적극 활용했습니다. 반복 작업을 줄이고 핵심 플로우/UX 검증에 시간을 집중했습니다.
+                    </p>
+                    <ul class="sub-list">
+                        <li>아이디어→프로토타입 사이클 단축: 요구사항을 사용자 시나리오로 치환해 빠른 클릭더미/프로토 제작</li>
+                        <li>품질 확보: 테스트 템플릿·리팩토링 제안으로 회귀 버그 감소, 리뷰 리드타임 단축</li>
+                        <li>문서화: 릴리스 노트/가이드 초안 생성 후 팀 컨텍스트로 보정</li>
+                    </ul>
+                    <br>
+                    <b>AI 도구 활용 분야</b>
+                    <div class="project-tech">프로토타이핑 가속, 테스트 자동화, 문서 초안화</div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">기술 블로그 (풀스택 개발 - 바이브 코딩)</div>
+                    <div class="date">2025년 4월 ~</div>
+                    <p class="sub-list" style="padding-left:0; margin:0;">
+                      단일 페이지(SPA) 기반 개인 기술 블로그. 마크다운 렌더링과 간단한 글 관리(목록/상세) 중심으로, 빠른 프로토타이핑과 콘텐츠 배포에 초점을 맞췄습니다.
+                    </p>
+                    <ul class="sub-list">
+                      <li>해시 라우팅 기반 SPA, ES 모듈로 화면 구성</li>
+                      <li>Markdown 렌더링 및 기본 CRUD 엔드포인트 연동</li>
+                      <li>반응형 레이아웃/기본 SEO 메타 구성</li>
+                    </ul>
+                    <br>
+                    <b>사용기술</b>
+                    <div class="project-tech">HTML/CSS, JavaScript(ES6), Marked.js, Python(간단 API)</div>
+                    <br>
+                    <div class="project-links">
+                        <a href="/blog/index.html" class="project-link">블로그 바로가기</a>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">이력서 웹사이트 (프론트엔드 개발 - 바이브 코딩)</div>
+                    <div class="date">2025년 4월 ~</div>
+                    <p class="sub-list" style="padding-left:0; margin:0;">
+                      이력서와 포트폴리오를 한 화면에서 보여주는 정적 웹사이트. 반응형 UI와 간단한 컴포넌트화로 읽기 가독성과 유지보수를 높였습니다.
+                    </p>
+                    <ul class="sub-list">
+                      <li>정적 페이지 구조, CSS 변수로 테마 일관성 유지</li>
+                      <li>모바일/데스크톱 반응형 레이아웃</li>
+                      <li>필수 정보만 노출한 경량 페이지</li>
+                    </ul>
+                    <br>
+                    <b>사용기술</b>
+                    <div class="project-tech">HTML5, CSS3, JavaScript</div>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">React Native 토이 프로젝트</div>
+                    <div class="date">2022년 10월 - 2023년 1월</div>
+                    <p class="sub-list" style="padding-left:0; margin:0;">
+                      간단한 크로스플랫폼 실험으로 네이티브 모듈 브릿지와 상태 관리 패턴을 검증했습니다. 목표는 "한 코드로 기본 기능을 빠르게 구현"하는 데 있었고, 핵심 플로우만 가볍게 구현했습니다.
+                    </p>
+                    <ul class="sub-list">
+                      <li>브릿지 실험: 간단한 네이티브 기능 연동으로 RN↔︎Android 상호작용 확인</li>
+                      <li>상태 관리: Hooks/Context로 화면 전환·폼 입력 등 기본 플로우 검증</li>
+                    </ul>
+                    <br>
+                    <b>사용기술</b>
+                    <div class="project-tech">React Native, TypeScript, React Navigation</div>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">DiscordBot Emilie</div>
+                    <div class="date">2022년 05월 - 2022년 05월</div>
+                    <p class="sub-list" style="padding-left:0; margin:0;">
+                      간단한 자동응답·명령 처리 봇으로 비동기 이벤트 처리와 배포 환경을 실험했습니다. 개인 학습 목적의 단기 프로젝트입니다.
+                    </p>
+                    <ul class="sub-list">
+                      <li>명령 처리/권한: 기본 슬래시 커맨드·권한 체크·로그 출력</li>
+                      <li>배포: EC2에 간단 서비스로 상시 구동, 로그 로테이션 설정</li>
+                    </ul>
+                    <br>
+                    <b>사용기술</b>
+                    <div class="project-tech">Python, Discord API, AWS EC2, MySQL(간단 로그 저장)</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>학력</h2>
+            <div class="section-content">
+                <div class="education-item">
+                    <div class="timeline-dot"></div>
+                    <div class="degree">컴퓨터과학과 학사</div>
+                    <div class="school">서경대학교</div>
+                    <div class="date">2010.02 - 2016.06</div>
+                    <p>이공대 학생회 간부 역임</p>
+                    <p>어쿠스틱 밴드 동아리 회장</p>
+                    <p>사회봉사단 단원</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>자격증 및 수상</h2>
+            <div class="section-content">
+                <ul>
+                    <li>정보처리기능사 (2000.10)</li>
+                    <li>워드프로세서2급 (1999.11)</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>이 이력서는 2025년 8월에 마지막으로 업데이트되었습니다.</p>
+    </footer>
+</div>
+
+<!-- Analytics disabled on public resume; enable only with consent -->
+<!--
+<script type="module">
+    import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {getAnalytics, logEvent} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
+    // Firebase 구성 (개인 프로젝트 정보로 교체 필요)
+    const firebaseConfig = {
+        apiKey: "AIzaSyAUnCLCv_fyPBVY-r6H8g8F6Fu_FtbUjg4",
+        authDomain: "resume-ad60e.firebaseapp.com",
+        projectId: "resume-ad60e",
+        storageBucket: "resume-ad60e.firebasestorage.app",
+        messagingSenderId: "660508256837",
+        appId: "1:660508256837:web:ef39bb878aed3784bad12c",
+        measurementId: "G-2Z4Y19XH4X"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+
+    // 방문 시간 측정
+    const startTime = Date.now();
+
+    window.addEventListener('beforeunload', () => {
+        const duration = Date.now() - startTime;
+        logEvent(analytics, 'visit_duration', {
+            'duration_ms': duration / 1000
+        });
+        // analytics.logEvent('visit_duration', {
+        //     duration_ms: duration
+        // });
+    });
+
+    // 방문 이벤트
+    logEvent(analytics, 'page_view');
+</script>
+-->
+</body>
+</html>
